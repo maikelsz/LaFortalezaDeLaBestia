@@ -2,7 +2,7 @@
 
 Reconstrucción web de **La Fortaleza**, la aventura conversacional en Pascal escrita por Miguel Enrique Cepero (Merchise Software) en la década de 1990 para DOS.
 
-El jugador es una persona común enviada a matar a "la Bestia" dentro de una fortaleza. Deberá explorar 50 habitaciones, resolver acertijos, enfrentarse a criaturas y destruir los cuatro Centros de la Bestia antes de poder vencerla.
+El jugador es un hombre común enviado a matar a "la Bestia" dentro de una fortaleza. Deberá explorar 50 habitaciones, resolver acertijos, enfrentarse a criaturas y destruir los cuatro Centros de la Bestia antes de poder vencerla.
 
 ---
 
@@ -106,13 +106,15 @@ Puedes cancelar el modo armado con `Esc`, editando el input o pulsando el mismo 
 - [x] Fuego animado con el helper `animatedFlame` en antorchas, velas, candelabros y lámparas; `ant6` conserva su estado apagado con humo.
 - [x] Grafo de comunicación de `ROOMS` y orden BFS por niveles (`DOCwork/GRAFO_BFS.md`).
 - [x] Rediseño del **Jardín** (habitación 13): fondo dedicado `jardin` con muralla almenada, torres, cinco hornacinas con puertas, fuente, plazuela, lechos de flores, enredaderas/trepadoras y cedro completo cuya copa alcanza la muralla (`ROOMRENDER/13_jardin.png`).
+- [x] **Jardín falso** (habitación 50): reutiliza el fondo, el primer plano y la disposición de la 13; las cuatro puertas ordinarias son trampas que llevan a la celda 26 y la de hierro guarda el acertijo que conduce al Salón de los elegidos (30). La inscripción avisa de que no es el Jardín verdadero. Render `ROOMRENDER/50_jardin_falso.png`.
 - [x] Rediseño de los **Baños de la Bestia** (habitación 12): fondo dedicado `banos` con bóveda y columnata, estanque de brocal monumental, surtidor con la cabeza de la Bestia, hornacina de la puerta verde, espejo con el reflejo del caballero y el Troll, velas, musgo y ondas de impacto en el agua. Aceptada el 17/11/2026; render en `ROOMRENDER/12_banos.png` e `I_11` archivado en `DONE/`.
 - [x] Rediseño de la **Alcoba de la doncella** (habitación 14): fondo dedicado `alcoba` con bóveda, sillería húmeda y musgo; cama de dosel bajo con cabecero acolchado, cortinas recogidas y farolillo animado; tocador con espejo ovalado y banqueta; altar del corazón, rosario, miniatura y cuadro pintado de negro; escaparate dorado a la izquierda del lecho y puerta oculta de cristal a la derecha, velada a medias por una cortina de terciopelo frío; dos alfombras gastadas. Aceptada el 18/11/2026; render en `ROOMRENDER/14_alcoba.png` e `I_12` archivado en `DONE/`.
 - [x] Rediseño de la **Sala de infusiones** (habitación 15): fondo dedicado `infusiones` con ventanal nocturno, puertas encastradas, candelabro de velas gastadas, mesas dispersas, arpía con manos y patas visibles, y cigarro en la mesita baja derecha. Aceptada el 19/11/2026; render en `ROOMRENDER/15_infusiones.png` e `I_13` archivado en `DONE/`.
 - [x] Rediseño de los **Calabozos** (habitación 16): fondo dedicado `calabozos` con bóveda baja, sillería húmeda, celda enrejada, reja seca, cadenas, antorchas, gotera sobre el charco derecho, suelo de losas en perspectiva, vasijas (una rota), paraguas cerrado colgante y esqueleto caído de costado. Aceptada el 19/11/2026; render en `ROOMRENDER/16_calabozos.png` e `I_14` archivado en `DONE/`.
-- [x] Recorrido BFS con render por habitación en `ROOMRENDER/`: hechas 1, 2, 3, 4, 5, 6, 12, 13, 14, 15, 16, 23, 27 y 28 de 50; la siguiente es la 7 (Pasillo).
+- [x] Rediseño del **Pasillo del Laberinto** (habitación 31): fondo y primer plano dedicados `labyrinth31`; tres puertas idénticas —izquierda, fondo y derecha— con proyección de un punto, hoja llena y sin llave; techo bajo sin luz cenital, solo el resplandor bajo las hojas; sillería rocosa con faltantes, grietas y musgo; suelo de losas rotas; grabados rupestres laberínticos en muros, dintel y suelo. Cerrada el 28/11/2026; render en `ROOMRENDER/31_pasillo_laberinto.png` e `I_20` como copia de trabajo.
+- [x] Recorrido BFS con render por habitación en `ROOMRENDER/`: hechas 1, 2, 3, 4, 5, 6, 7 (cámara alta y baja), 8, 12, 13, 14, 15, 16, 23, 24, 26, 27, 28, 31–49 y 50 de 50; la siguiente propuesta es la 30 (el Salón de los elegidos), después la 9, la 10 y el resto de salas pendientes.
 - [ ] **Fuente del Jardín (habitación 13):** animar el agua que cae del surtidor y añadir ondas concéntricas de impacto donde el agua golpea el pilón.
-- [x] **Regla de puertas y nichos (`GUIA_DISENO.md` §2):** hoja que llena el marco, nicho a medida y sin superposiciones. Aplicada en las habitaciones 12, 13, 14, 15, 16, 23 y 27; obligatoria en cada rediseño futuro.
+- [x] **Regla de puertas y nichos (`GUIA_DISENO.md` §2):** hoja que llena el marco, nicho a medida y sin superposiciones. Aplicada en las habitaciones 8, 12, 13, 14, 15, 16, 23, 24, 27, 31 y 50; obligatoria en cada rediseño futuro.
 - [x] Iconos por objeto — 60 sprites SVG en `SPRITES` (exterior y sprites detallados desde I_3).
 - [x] Paleta de puertas gastada (azul polvoriento, verde salvia, rojo ladrillo, ocre, oro viejo…) con desgaste y canto claro, legible en salas oscuras; renders de las hab. 1, 4, 2, 27, 3, 6, 13 y 12 regenerados.
 - [ ] Migrar los sprites a `<symbol>` reutilizables.
