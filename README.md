@@ -2,7 +2,7 @@
 
 Reconstrucción web de **La Fortaleza**, la aventura conversacional en Pascal escrita por Miguel Enrique Cepero (Merchise Software) en la década de 1990 para DOS.
 
-El jugador es un hombre común enviado a matar a "la Bestia" dentro de una fortaleza. Deberá explorar 50 habitaciones, resolver acertijos, enfrentarse a criaturas y destruir los cuatro Centros de la Bestia antes de poder vencerla.
+El jugador es una persona común enviada a matar a "la Bestia" dentro de una fortaleza. Deberá explorar 50 habitaciones, resolver acertijos, enfrentarse a criaturas y destruir los cuatro Centros de la Bestia antes de poder vencerla.
 
 ---
 
@@ -170,24 +170,17 @@ La fase de pulido visual queda cerrada con las **50 habitaciones** rediseñadas 
 ## 📜 Créditos
 
 **Obra original:**
-- Diseño y programación: **Miguel Enrique Cepero** ([[]])
+- Diseño y programación: **Miguel Enrique Cepero**
 - Instituto de Informática, Universidad Central de Las Villas.
 - Editado por Merchise Software.
 
 **Reconstrucción web:**
+MaikelSZ
 - HTML + CSS + JavaScript + SVG.
 - Un solo archivo (dependencia mínima: script `vercount` para contador de visitas).
 - Fiel al guion y a las mecánicas del original en Pascal.
 
 La Fortaleza es un producto de Merchise Software. Esta reconstrucción se ofrece como homenaje, con el máximo respeto por la obra y su autor.
-
----
-
-## 📄 Licencia
-
-*(Pendiente de definir. Mientras tanto, la obra original permanece bajo los derechos de su autor y Merchise Software; esta reconstrucción web se distribuye con fines educativos y de preservación.)*
-
-Si vas a redistribuir o modificar el proyecto, ponte en contacto con el autor original o con la comunidad que mantiene esta reconstrucción.
 
 ---
 
@@ -204,9 +197,6 @@ Es una rareza del original que la versión web reproduce fielmente. Decisión to
 
 **¿Por qué el porcentaje de progreso no llega a 100% como en otros juegos?**
 En el original hay un bug (`Visits / 32` con `NRooms = 33`). La versión web usa `/50` (todas las habitaciones cuentan). Decisión tomada: mantener `/50` (ver `DOCwork/REPORTE CONTINUACION.md` §3.4).
-
-**¿Dónde consigo el código Pascal original?**
-El fuente está disponible en archivos como `FORT1.PAS`, `CASTLES.PAS`, `ADVIC.PAS`, `INSTR1.PAS`, etc., conservados por la comunidad de preservación de software en español. El reporte del guion hace referencia continua a ellos.
 
 ---
 
