@@ -1,6 +1,6 @@
 # La Fortaleza
 
-Reconstrucción web de **La Fortaleza**, la aventura conversacional en Pascal escrita por Miguel Enrique Cepero (Merchise Software, Instituto de Informática, Universidad Central de Las Villas "Marta Abreu") en la década de 1990 para DOS.
+Reconstrucción web de **La Fortaleza**, la aventura conversacional en Pascal escrita por Miguel Enrique Cepero (Merchise Software, Instituto de Informática, Universidad Central de Las Villas "Marta Abreu", Cuba) en la década de 1990 para DOS.
 
 El jugador es una persona común enviada a matar a "la Bestia" dentro de una fortaleza. Deberá explorar 50 habitaciones, resolver acertijos, enfrentarse a criaturas y destruir los cuatro Centros de la Bestia antes de poder vencerla.
 
