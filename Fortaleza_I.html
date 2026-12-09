@@ -77,6 +77,117 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
 .btn--primary:hover{background:var(--amber-hi);color:#1a1200}
 .btn--danger{background:#7f1d1d;color:#fecaca;border-color:#991b1b}
 .btn--danger:hover{background:#991b1b;color:#fee2e2}
+.reader{background:#0b0b14;border:1px solid var(--border);border-radius:4px;padding:16px 18px;max-height:52vh;overflow:auto;font-family:var(--mono);font-size:13px;line-height:1.55;color:var(--text);white-space:pre;tab-size:4;scrollbar-width:thin}
+.reader:focus{outline:1px solid var(--border-hi);outline-offset:2px}
+.reader__hint{text-align:center;color:var(--mute);font-size:11px;margin-top:8px;font-family:var(--mono)}
+/* Lector (I_32): título arriba, paginación abajo y más altura de texto. */
+#modal-reader .modal__inner{max-height:92vh;padding-top:16px;padding-bottom:18px}
+#modal-reader .modal__title{margin-top:0;margin-bottom:10px}
+#modal-reader .reader{height:min(64vh,640px);min-height:min(440px,46vh);max-height:none;scrollbar-width:thin;scrollbar-color:var(--border-hi) transparent}
+#modal-reader .reader::-webkit-scrollbar{width:9px}
+#modal-reader .reader::-webkit-scrollbar-track{background:rgba(0,0,0,.25);border-radius:5px}
+#modal-reader .reader::-webkit-scrollbar-thumb{background:var(--border-hi);border-radius:5px}
+#modal-reader .reader::-webkit-scrollbar-thumb:hover{background:var(--amber)}
+/* Rastro y sonido (I_33) */
+#modal-track .modal__inner{max-width:840px}
+.track-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.track-bar .btn{padding:6px 12px;font-size:12px}
+.track-status{margin-left:auto;color:var(--mute);font-family:var(--mono);font-size:11px}
+.track-status.is-error{color:var(--red)}
+.track-editor{width:100%;height:min(40vh,340px);resize:vertical;background:#0b0b14;border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:var(--mono);font-size:13px;line-height:1.5;padding:12px 14px;white-space:pre;tab-size:4}
+.track-editor:focus{outline:1px solid var(--border-hi);outline-offset:2px}
+.track-hint{color:var(--mute);font-family:var(--mono);font-size:11px;margin-top:6px}
+.track-hud{position:fixed;top:64px;right:18px;z-index:120;width:232px;display:flex;flex-direction:column;gap:7px;background:rgba(12,12,20,.97);border:1px solid var(--amber);border-radius:6px;padding:10px 12px;box-shadow:0 12px 36px rgba(0,0,0,.65);font-family:var(--mono);font-size:12px;color:var(--text)}
+.track-hud[hidden]{display:none}
+.track-hud__head{display:flex;justify-content:space-between;color:var(--amber);letter-spacing:1px;font-size:11px}
+.track-hud__next{color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5px 0}
+.track-hud__row{display:flex;gap:6px;flex-wrap:wrap}
+.track-hud .btn{padding:5px 9px;font-size:11px}
+
+
+
+
+/* ══════════════════════════════════════════════════════════════
+   PANTALLA INICIAL (I_35)
+   ══════════════════════════════════════════════════════════════ */
+.start{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;padding:24px 24px min(8vh,64px);overflow:hidden;background:#040309;font-family:var(--ui)}
+.start[hidden]{display:none}
+@media(max-width:620px){
+  .topbar{grid-template-columns:auto minmax(0,1fr);gap:8px;padding:0 8px}
+  .topbar__location{display:none}
+  .topbar__tools{min-width:0;overflow-x:auto;scrollbar-width:none}
+  .topbar__tools::-webkit-scrollbar{display:none}
+  .topbar .btn-icon{padding:4px 6px;font-size:13px}
+  .statusbar{gap:10px;padding:0 8px;font-size:10px;overflow:hidden}
+  .statusbar__hint{display:none}
+  #visit-counter-container{display:none}
+}
+.start__art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.start__veil{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(ellipse at 50% 30%,rgba(4,3,9,0) 0%,rgba(4,3,9,.10) 36%,rgba(4,3,9,.55) 72%,rgba(4,3,9,.92) 100%),
+  linear-gradient(180deg,rgba(4,3,9,.22) 0%,rgba(4,3,9,0) 30%,rgba(4,3,9,.42) 72%,rgba(4,3,9,.9) 100%)}
+.start__panel{position:relative;width:min(92vw,456px);max-height:calc(100vh - 40px);overflow-y:auto;padding:28px 30px 16px;background:linear-gradient(165deg,rgba(21,17,30,.91),rgba(7,6,11,.96));border:1px solid rgba(212,162,78,.42);border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.8),0 26px 90px rgba(0,0,0,.9),0 0 70px rgba(212,162,78,.08),inset 0 1px 0 rgba(240,196,106,.10);backdrop-filter:blur(5px);scrollbar-width:thin;animation:start-rise .65s cubic-bezier(.2,.7,.3,1) both}
+.start__panel::before{content:"";position:absolute;inset:7px;border:1px solid rgba(212,162,78,.15);border-radius:1px;pointer-events:none}
+.start__panel::after{content:"";position:absolute;top:0;left:50%;width:96px;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--amber-hi),transparent);opacity:.65;pointer-events:none}
+.start__crest{display:block;width:52px;height:52px;margin:0 auto 8px;color:var(--amber);filter:drop-shadow(0 0 6px rgba(212,162,78,.35))}
+.start__eyebrow{margin:0;text-align:center;font-family:var(--ui);font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.start__title{margin:2px 0 0;text-align:center;font-family:var(--font);font-size:38px;line-height:1.1;font-weight:600;letter-spacing:.09em;color:#f0c46a;text-shadow:0 0 18px rgba(212,162,78,.28),0 2px 0 rgba(0,0,0,.8)}
+.start__tagline{margin:6px 0 18px;text-align:center;font-family:var(--font);font-style:italic;font-size:12.5px;line-height:1.4;color:var(--dim)}
+.start__menu{display:grid;border-top:1px solid rgba(212,162,78,.22)}
+.start-option{position:relative;display:block;width:100%;margin:0;padding:10px 14px 9px 18px;border:0;border-bottom:1px solid rgba(212,162,78,.13);border-radius:0;background:transparent;color:var(--text);font-family:var(--ui);text-align:left;cursor:pointer;transition:background .16s ease,padding .16s ease,opacity .16s ease}
+.start-option::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--amber-hi);transform:scaleY(0);transform-origin:center;transition:transform .18s ease;box-shadow:0 0 8px rgba(240,196,106,.55)}
+.start-option:hover,.start-option:focus-visible{background:linear-gradient(90deg,rgba(212,162,78,.13),rgba(212,162,78,.02));outline:none;padding-left:22px}
+.start-option:hover::before,.start-option:focus-visible::before{transform:scaleY(1)}
+.start-option:focus-visible{outline:1px solid rgba(240,196,106,.55);outline-offset:-1px}
+.start-option__label{display:block;font-family:var(--font);font-size:17px;line-height:1.25;letter-spacing:.02em;color:#ddd5c6}
+.start-option__meta{display:block;margin-top:2px;font-family:var(--ui);font-size:11px;line-height:1.35;color:var(--mute)}
+.start-option--primary .start-option__label{color:var(--amber-hi);font-weight:600}
+.start-option--primary .start-option__meta{color:#9b8b70}
+.start-option[disabled]{opacity:.42;cursor:not-allowed}
+.start-option[disabled]:hover,.start-option[disabled]:focus-visible{background:transparent;padding-left:18px;outline:none}
+.start-option[disabled]:hover::before,.start-option[disabled]:focus-visible::before{transform:scaleY(0)}
+.start__hint{margin:12px 0 0;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:var(--mute)}
+.start__orbit{transform-box:view-box;transform-origin:800px 330px;will-change:transform}
+.start__orbit--outer{animation:start-spin 110s linear infinite}
+.start__orbit--inner{animation:start-spin-rev 80s linear infinite}
+.start__eye{transform-box:view-box;transform-origin:800px 330px;animation:start-eye-pulse 7.5s ease-in-out infinite}
+.start__eye-inner{transform-box:view-box;transform-origin:800px 330px;transition:transform .13s ease-out;will-change:transform}
+.start__eye-inner.is-blinking{transform:scaleY(.035);transition-duration:.075s;transition-timing-function:ease-in}
+.start__gaze{will-change:transform}
+.start__vein{animation:start-vein-pulse 9s ease-in-out infinite}
+.start__ember{animation:start-ember 9s linear infinite}
+.start__star{animation:start-twinkle 6s ease-in-out infinite}
+@keyframes start-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes start-spin{to{transform:rotate(360deg)}}
+@keyframes start-spin-rev{to{transform:rotate(-360deg)}}
+@keyframes start-eye-pulse{0%,100%{opacity:.78;transform:scale(.985)}50%{opacity:1;transform:scale(1.015)}}
+@keyframes start-vein-pulse{0%,100%{opacity:.18}50%{opacity:.5}}
+@keyframes start-ember{0%{transform:translateY(0);opacity:0}12%{opacity:.75}70%{opacity:.4}100%{transform:translateY(-150px);opacity:0}}
+@keyframes start-twinkle{0%,100%{opacity:.18}50%{opacity:.72}}
+@media(max-width:620px){
+  .start{padding:12px 12px min(5vh,34px)}
+  .start__panel{width:100%;max-height:calc(100vh - 24px);padding:22px 18px 13px}
+  .start__crest{width:44px;height:44px;margin-bottom:6px}
+  .start__title{font-size:30px}
+  .start__tagline{font-size:12px;margin-bottom:14px}
+  .start-option{padding:10px 10px 9px 14px}
+  .start-option:hover,.start-option:focus-visible{padding-left:18px}
+  .start-option__label{font-size:16px}
+}
+@media(max-height:650px){
+  .start{padding-bottom:12px}
+  .start__crest{display:none}
+  .start__title{font-size:30px}
+  .start__tagline{margin-bottom:12px}
+  .start-option{padding-top:8px;padding-bottom:7px}
+  .start__hint{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .start__panel,.start__orbit,.start__eye,.start__vein,.start__ember,.start__star{animation:none!important}
+  .start__panel{opacity:1;transform:none}
+  .start__eye-inner{transition:none}
+}
+
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .cmdbar.is-error{animation:shake .2s}
 .room-svg .obj{cursor:pointer;pointer-events:bounding-box;transition:filter .2s,opacity .2s}
@@ -106,8 +217,27 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
 .map-room{padding:4px 0;border-bottom:1px dotted var(--border);font-family:var(--mono);font-size:12px}
 .map-room--visited{color:var(--text)}
 .map-room--unvisited{color:var(--mute)}
-@keyframes fadeInRoom{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
-.room-svg{animation:fadeInRoom .35s ease}
+@keyframes fadeInRoom{from{opacity:0;transform:scale(.965)}55%{opacity:1}to{opacity:1;transform:scale(1)}}
+.room-svg{animation:fadeInRoom .45s cubic-bezier(.2,.7,.3,1)}
+/* I_34 — indicador de armado */
+.room-svg .obj.is-arm-target{filter:brightness(1.38) drop-shadow(0 0 2px rgba(255,214,130,.9)) drop-shadow(0 0 7px rgba(240,196,106,.55));animation:armPulse 1.35s ease-in-out infinite}
+.room-svg .obj.is-arm-selected{filter:brightness(1.45) drop-shadow(0 0 3px rgba(255,224,160,.95)) drop-shadow(0 0 10px rgba(240,196,106,.8));animation:none}
+.inv-item.is-arm-target{background:var(--panel-hi);border-color:rgba(212,162,78,.5)}
+.inv-item.is-arm-selected{border-color:var(--amber-hi);background:var(--panel-hi);box-shadow:inset 0 0 0 1px var(--amber-hi),0 0 12px rgba(240,196,106,.25)}
+.inv-item.is-arm-selected::after{content:'✓';position:absolute;top:1px;left:5px;font-size:11px;line-height:1;color:var(--amber-hi);text-shadow:0 1px 3px #000}
+@keyframes armPulse{0%,100%{opacity:.7}50%{opacity:1}}
+.arm-layer{pointer-events:none}
+.arm-marker{fill:none;stroke:var(--amber-hi);stroke-width:1.8;stroke-dasharray:7 5;opacity:.85;animation:armDash 2.2s linear infinite}
+.arm-marker--selected{stroke-width:2.4;opacity:1;filter:drop-shadow(0 0 5px rgba(240,196,106,.85))}
+@keyframes armDash{to{stroke-dashoffset:-24}}
+/* I_34 — transición de sala */
+.room-toast{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:3}
+.room-toast span{padding:9px 26px;background:rgba(8,8,15,.78);border-top:1px solid rgba(212,162,78,.55);border-bottom:1px solid rgba(212,162,78,.55);font-family:var(--ui);font-size:clamp(15px,2vw,22px);letter-spacing:.14em;text-transform:uppercase;color:var(--amber-hi);text-shadow:0 2px 12px #000;text-align:center;line-height:1.3;max-width:calc(100% - 32px);animation:roomToast 3s ease forwards}
+@keyframes roomToast{0%{opacity:0;transform:translateY(6px)}18%,62%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion: reduce){
+ .room-svg,.room-svg .obj.is-arm-target,.arm-marker,.room-toast span{animation:none}
+ .room-toast{display:none}
+}
 
 @keyframes fog-drift{
   0%   { transform: translateX(-70px); opacity: 0.30; }
@@ -150,10 +280,14 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
     <div class="topbar__brand"><span class="topbar__sigil">◈</span><span class="topbar__title">La Fortaleza</span></div>
     <div class="topbar__location" id="location-name">el exterior de la fortaleza</div>
     <div class="topbar__tools">
+      <button class="btn-icon" id="btn-sound" title="Sonido (activado)" aria-pressed="true">🔊</button>
+      <button class="btn-icon" id="btn-track" title="Rastro (.trk)">🎞</button>
       <button class="btn-icon" id="btn-map"  title="Mapa (advertencia)">🗺</button>
       <button class="btn-icon" id="btn-help" title="Ayuda">?</button>
+      <button class="btn-icon" id="btn-advice" title="Consejos">📖</button>
       <button class="btn-icon" id="btn-save" title="Salvar">💾</button>
       <button class="btn-icon" id="btn-load" title="Cargar">📂</button>
+      <button class="btn-icon" id="btn-export" title="Exportar partida (.json)">⬇</button>
       <button class="btn-icon" id="btn-new"  title="Nueva partida">↻</button>
     </div>
   </header>
@@ -209,7 +343,290 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
 
 <div id="svg-tooltip" class="svg-tooltip"></div>
 
+
+<div id="start-screen" class="start" role="dialog" aria-modal="true" aria-labelledby="start-title" hidden>
+  <svg class="start__art" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="s-bg" cx="50%" cy="34%" r="82%">
+        <stop offset="0%" stop-color="#1d1628"/>
+        <stop offset="32%" stop-color="#110d1a"/>
+        <stop offset="64%" stop-color="#08060e"/>
+        <stop offset="100%" stop-color="#030307"/>
+      </radialGradient>
+      <radialGradient id="s-halo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#e0b45e" stop-opacity=".30"/>
+        <stop offset="34%" stop-color="#8a4a42" stop-opacity=".16"/>
+        <stop offset="68%" stop-color="#3a1e36" stop-opacity=".08"/>
+        <stop offset="100%" stop-color="#050409" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="s-iris" cx="46%" cy="42%" r="62%">
+        <stop offset="0%" stop-color="#f8dc96"/>
+        <stop offset="22%" stop-color="#d8a750"/>
+        <stop offset="48%" stop-color="#95602f"/>
+        <stop offset="72%" stop-color="#46231c"/>
+        <stop offset="100%" stop-color="#13090d"/>
+      </radialGradient>
+      <radialGradient id="s-gate" cx="50%" cy="60%" r="55%">
+        <stop offset="0%" stop-color="#f0c46a" stop-opacity=".30"/>
+        <stop offset="55%" stop-color="#8a4b2a" stop-opacity=".12"/>
+        <stop offset="100%" stop-color="#050409" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="s-gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#533616"/>
+        <stop offset="30%" stop-color="#c99745"/>
+        <stop offset="52%" stop-color="#f6dfa4"/>
+        <stop offset="74%" stop-color="#a87330"/>
+        <stop offset="100%" stop-color="#422a11"/>
+      </linearGradient>
+      <linearGradient id="s-tower" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#161026"/>
+        <stop offset="52%" stop-color="#0b0814"/>
+        <stop offset="100%" stop-color="#050409"/>
+      </linearGradient>
+      <linearGradient id="s-fog" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#050409" stop-opacity="0"/>
+        <stop offset="52%" stop-color="#06050b" stop-opacity=".5"/>
+        <stop offset="100%" stop-color="#050409" stop-opacity=".96"/>
+      </linearGradient>
+      <filter id="s-blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+      <filter id="s-blur-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+      <filter id="s-grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="2" stitchTiles="stitch" result="n"/>
+        <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+        <feComponentTransfer in="g" result="a"><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+        <feComposite in="a" in2="SourceGraphic" operator="in"/>
+      </filter>
+      <clipPath id="s-eye-clip">
+        <path d="M246 330C438 96 1162 96 1354 330 1162 564 438 564 246 330Z"/>
+      </clipPath>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#s-bg)"/>
+    <g fill="#e9d8b2">
+      <circle class="start__star" cx="90" cy="140" r="1.6" opacity=".5"/>
+      <circle class="start__star" cx="180" cy="320" r="1.1" opacity=".35" style="animation-delay:-1.2s"/>
+      <circle class="start__star" cx="265" cy="80" r="1.3" opacity=".55" style="animation-delay:-2.4s"/>
+      <circle class="start__star" cx="340" cy="215" r=".9" opacity=".3"/>
+      <circle class="start__star" cx="420" cy="115" r="1.5" opacity=".5" style="animation-delay:-3.1s"/>
+      <circle class="start__star" cx="520" cy="60" r="1" opacity=".35"/>
+      <circle class="start__star" cx="610" cy="190" r="1.2" opacity=".4" style="animation-delay:-4.2s"/>
+      <circle class="start__star" cx="700" cy="70" r="1.7" opacity=".6"/>
+      <circle class="start__star" cx="900" cy="90" r="1.4" opacity=".5" style="animation-delay:-1.8s"/>
+      <circle class="start__star" cx="1010" cy="180" r="1" opacity=".35"/>
+      <circle class="start__star" cx="1100" cy="55" r="1.5" opacity=".55" style="animation-delay:-2.9s"/>
+      <circle class="start__star" cx="1180" cy="240" r=".9" opacity=".3"/>
+      <circle class="start__star" cx="1290" cy="120" r="1.6" opacity=".5" style="animation-delay:-4.7s"/>
+      <circle class="start__star" cx="1390" cy="70" r="1.1" opacity=".4"/>
+      <circle class="start__star" cx="1470" cy="215" r="1.4" opacity=".45" style="animation-delay:-3.6s"/>
+      <circle class="start__star" cx="1530" cy="330" r="1" opacity=".3"/>
+      <circle class="start__star" cx="120" cy="470" r="1.2" opacity=".3"/>
+      <circle class="start__star" cx="1540" cy="520" r="1.1" opacity=".3" style="animation-delay:-2.1s"/>
+      <circle class="start__star" cx="60" cy="650" r="1.3" opacity=".28"/>
+      <circle class="start__star" cx="1560" cy="690" r="1.2" opacity=".28" style="animation-delay:-4.4s"/>
+    </g>
+    <ellipse cx="300" cy="240" rx="380" ry="230" fill="#3b2144" opacity=".16" filter="url(#s-blur)"/>
+    <ellipse cx="1320" cy="280" rx="330" ry="240" fill="#4c241f" opacity=".13" filter="url(#s-blur)"/>
+    <circle cx="800" cy="330" r="520" fill="url(#s-halo)" opacity=".9"/>
+    <g fill="none" stroke="url(#s-gold)">
+      <circle cx="800" cy="330" r="466" stroke-width=".7" opacity=".22"/>
+      <circle cx="800" cy="330" r="438" stroke-width="1" stroke-dasharray="1 9" opacity=".45"/>
+      <g class="start__orbit start__orbit--outer" opacity=".68">
+        <circle cx="800" cy="330" r="408" stroke-width=".9" stroke-dasharray="52 15 3 15"/>
+        <g stroke-width="1.1" opacity=".9">
+          <path d="M800-62v16M800 706v16M426 330h16M1158 330h16"/>
+          <path d="M592 122l11 11M997 527l11 11M1008 122l-11 11M592 538l11-11"/>
+          <path d="M800-52l-5 9h10zM800 696l-5 9h10zM436 330l9-5v10zM1148 330l-9-5v10z"/>
+        </g>
+      </g>
+      <g class="start__orbit start__orbit--inner" opacity=".3">
+        <rect x="572" y="102" width="456" height="456"/>
+        <rect x="572" y="102" width="456" height="456" transform="rotate(45 800 330)"/>
+        <circle cx="800" cy="330" r="318" stroke-width=".7" stroke-dasharray="1 7"/>
+      </g>
+      <circle cx="800" cy="330" r="238" stroke-width=".8" opacity=".26"/>
+    </g>
+    <g class="start__eye">
+      <g class="start__eye-inner">
+        <path d="M246 330C438 96 1162 96 1354 330 1162 564 438 564 246 330Z" fill="#08060e" stroke="url(#s-gold)" stroke-width="1.8" opacity=".92"/>
+        <path d="M246 330C438 96 1162 96 1354 330" fill="none" stroke="#2e1a22" stroke-width="12" opacity=".45" filter="url(#s-blur-soft)"/>
+        <path d="M268 330C452 132 1148 132 1332 330" fill="none" stroke="#6f4335" stroke-width="1.1" opacity=".5"/>
+        <path d="M268 330C452 528 1148 528 1332 330" fill="none" stroke="#4a2a2c" stroke-width="1.1" opacity=".42"/>
+        <g class="start__gaze" clip-path="url(#s-eye-clip)">
+          <circle cx="800" cy="330" r="170" fill="url(#s-iris)" stroke="#e9c77e" stroke-width="1.2" opacity=".92"/>
+          <circle cx="800" cy="330" r="132" fill="none" stroke="#2d1514" stroke-width="9" opacity=".45"/>
+          <circle cx="800" cy="330" r="151" fill="none" stroke="#f1d494" stroke-width=".6" opacity=".35" stroke-dasharray="2 5"/>
+          <path d="M800 198C858 262 858 398 800 462 742 398 742 262 800 198Z" fill="#030208" stroke="#b78a48" stroke-width="1"/>
+          <path d="M800 218C840 272 840 388 800 442 760 388 760 272 800 218Z" fill="#000" opacity=".55"/>
+          <ellipse cx="748" cy="276" rx="26" ry="13" fill="#fff6dc" opacity=".22" transform="rotate(-24 748 276)"/>
+          <ellipse cx="853" cy="388" rx="13" ry="7" fill="#ffd98a" opacity=".14" transform="rotate(-24 853 388)"/>
+        </g>
+        <g fill="none" stroke="#7b3146" stroke-width="1.1" opacity=".5">
+          <path d="M258 330c42-8 74-22 106-39M262 336c46 5 80 14 118 30M300 282c28 4 52 12 74 22M1294 330c-38-10-70-24-98-41M1340 336c-44 8-76 18-108 33M1288 393c-28 6-50 14-70 26"/>
+          <path d="M448 246c-16-18-34-31-58-40M1152 246c16-18 34-31 58-40M448 414c-18 16-38 27-62 34M1152 414c18 16 38 27 62 34"/>
+        </g>
+        <g fill="none" stroke="#c99745" stroke-width="1.2" opacity=".48">
+          <g transform="translate(420 250)">
+            <circle r="8"/><path d="M0-13v26M-13 0h26"/>
+          </g>
+          <g transform="translate(420 410)">
+            <path d="M0-12 11 8H-11Z"/><circle cy="3" r="2" fill="#c99745"/>
+          </g>
+          <g transform="translate(1180 250)">
+            <path d="M-12 0C-6-9 6-9 12 0-6 9-6 9-12 0Z"/><circle r="2.2" fill="#c99745"/>
+          </g>
+          <g transform="translate(1180 410)">
+            <rect x="-9" y="-9" width="18" height="18"/><path d="M0-13v26M-13 0h26"/>
+          </g>
+        </g>
+        <path d="M640 132c-18-42-14-74 12-104M960 132c18-42 14-74-12-104" fill="none" stroke="#3a2024" stroke-width="4" opacity=".55"/>
+        <path d="M660 122c-10-30-7-52 8-74M940 122c10-30 7-52-8-74" fill="none" stroke="#7a4b35" stroke-width="1" opacity=".45"/>
+      </g>
+    </g>
+    <g class="start__vein" fill="none" stroke="#692a3d" stroke-width="2.2" opacity=".35">
+      <path d="M560 452c-58 84-70 188-38 300 16 56 12 104-12 148"/>
+      <path d="M1040 452c58 84 70 188 38 300-16 56-12 104 12 148"/>
+      <path d="M520 484c-36 52-48 108-42 166M1080 484c36 52 48 108 42 166"/>
+      <path d="M600 500c-20 64-18 126 4 184M1000 500c20 64 18 126-4 184"/>
+    </g>
+    <g fill="url(#s-tower)" stroke="#3a2a3f" stroke-width="1">
+      <path d="M40 1000V716h30v-52l34-34 34 34v52h34v60h30v224Z"/>
+      <path d="M168 1000V634h38v-64l42-42 42 42v64h38v60h34v306Z"/>
+      <path d="M312 1000V744h42v-46l30-30 30 30v46h38v40h28v216Z"/>
+      <path d="M1560 1000V716h-30v-52l-34-34-34 34v52h-34v60h-30v224Z"/>
+      <path d="M1432 1000V634h-38v-64l-42-42-42 42v64h-38v60h-34v306Z"/>
+      <path d="M1288 1000V744h-42v-46l-30-30-30 30v46h-38v40h-28v216Z"/>
+      <path d="M436 1000V820h728v180Z"/>
+    </g>
+    <g fill="none" stroke="url(#s-gold)" stroke-width=".8" opacity=".46">
+      <path d="M40 716h30v-52l34-34 34 34v52h34M168 634h38v-64l42-42 42 42v64h38M312 744h42v-46l30-30 30 30v46h38M1560 716h-30v-52l-34-34-34 34v52h-34M1432 634h-38v-64l-42-42-42 42v64h-38M1288 744h-42v-46l-30-30-30 30v46h-38M436 820h728"/>
+      <path d="M710 1000V850c0-50 40-90 90-90s90 40 90 90v150"/>
+    </g>
+    <ellipse cx="800" cy="940" rx="210" ry="120" fill="url(#s-gate)" opacity=".95"/>
+    <g fill="#f0c46a" opacity=".3" filter="url(#s-blur-soft)">
+      <rect x="84" y="754" width="17" height="40" rx="7"/>
+      <rect x="212" y="682" width="18" height="44" rx="7"/>
+      <rect x="346" y="788" width="17" height="36" rx="7"/>
+      <rect x="1499" y="754" width="17" height="40" rx="7"/>
+      <rect x="1370" y="682" width="18" height="44" rx="7"/>
+      <rect x="1237" y="788" width="17" height="36" rx="7"/>
+      <rect x="112" y="838" width="12" height="30" rx="5"/>
+      <rect x="1476" y="838" width="12" height="30" rx="5"/>
+      <rect x="246" y="798" width="12" height="30" rx="5"/>
+      <rect x="1342" y="798" width="12" height="30" rx="5"/>
+    </g>
+    <g fill="#ffe2a0">
+      <rect x="88" y="758" width="9" height="32" rx="4"/>
+      <rect x="216" y="686" width="10" height="36" rx="4"/>
+      <rect x="350" y="792" width="9" height="28" rx="4"/>
+      <rect x="1503" y="758" width="9" height="32" rx="4"/>
+      <rect x="1374" y="686" width="10" height="36" rx="4"/>
+      <rect x="1241" y="792" width="9" height="28" rx="4"/>
+      <rect x="115" y="842" width="6" height="22" rx="3"/>
+      <rect x="1479" y="842" width="6" height="22" rx="3"/>
+      <rect x="249" y="802" width="6" height="22" rx="3"/>
+      <rect x="1345" y="802" width="6" height="22" rx="3"/>
+    </g>
+    <g opacity=".72">
+      <path d="M108 742h30v72l-15-9-15 9z" fill="#2a1018" stroke="#b88945" stroke-width=".8"/>
+      <path d="M123 760l9 9-9 9-9-9z" fill="none" stroke="#e0b25c" stroke-width=".8"/>
+      <path d="M1462 742h30v72l-15-9-15 9z" fill="#2a1018" stroke="#b88945" stroke-width=".8"/>
+      <path d="M1477 760l9 9-9 9-9-9z" fill="none" stroke="#e0b25c" stroke-width=".8"/>
+      <path d="M238 668h24v58l-12-8-12 8z" fill="#221018" stroke="#a77a3e" stroke-width=".7"/>
+      <path d="M250 682l7 7-7 7-7-7z" fill="none" stroke="#d4a24e" stroke-width=".7"/>
+      <path d="M1338 668h24v58l-12-8-12 8z" fill="#221018" stroke="#a77a3e" stroke-width=".7"/>
+      <path d="M1350 682l7 7-7 7-7-7z" fill="none" stroke="#d4a24e" stroke-width=".7"/>
+    </g>
+    <g fill="none" stroke="#3b2028" stroke-width="3" opacity=".5">
+      <path d="M148 742c22 46 12 98-16 140M194 690c-18 56-10 110 18 146M1452 742c-22 46-12 98 16 140M1406 690c18 56 10 110-18 146"/>
+      <path d="M380 792c14 38 8 78-10 112M1220 792c-14 38-8 78 10 112"/>
+    </g>
+    <g fill="#f0c46a">
+      <circle class="start__ember" cx="180" cy="720" r="2" opacity="0"/>
+      <circle class="start__ember" cx="300" cy="800" r="1.5" opacity="0" style="animation-delay:-2s"/>
+      <circle class="start__ember" cx="430" cy="680" r="1.8" opacity="0" style="animation-delay:-4.2s"/>
+      <circle class="start__ember" cx="560" cy="620" r="1.3" opacity="0" style="animation-delay:-6.1s"/>
+      <circle class="start__ember" cx="1040" cy="610" r="1.4" opacity="0" style="animation-delay:-1.1s"/>
+      <circle class="start__ember" cx="1170" cy="700" r="2" opacity="0" style="animation-delay:-3.4s"/>
+      <circle class="start__ember" cx="1320" cy="780" r="1.5" opacity="0" style="animation-delay:-5.3s"/>
+      <circle class="start__ember" cx="1450" cy="730" r="1.8" opacity="0" style="animation-delay:-7.5s"/>
+      <circle class="start__ember" cx="240" cy="880" r="1.2" opacity="0" style="animation-delay:-8.2s"/>
+      <circle class="start__ember" cx="1380" cy="860" r="1.3" opacity="0" style="animation-delay:-6.8s"/>
+    </g>
+    <g fill="none" stroke="#b88945" opacity=".14">
+      <circle cx="145" cy="185" r="42" stroke-width="1"/>
+      <path d="M145 129v112M89 185h112M119 159l52 52M171 159l-52 52"/>
+      <circle cx="1460" cy="170" r="34" stroke-width="1"/>
+      <path d="M1460 124l30 52h-60z"/>
+      <circle cx="1460" cy="170" r="9"/>
+      <circle cx="105" cy="790" r="24" stroke-width="1"/>
+      <circle cx="1495" cy="820" r="28" stroke-width="1"/>
+    </g>
+    <g fill="none" stroke="#c99745" opacity=".22">
+      <g stroke-width=".55">
+        <path d="M150 250l46 34 34-52 58 22"/>
+        <path d="M1270 300l42-38 54 16 30 48"/>
+        <path d="M240 430l38 22 26 56"/>
+        <path d="M1330 470l-44 26-18 54"/>
+      </g>
+      <g fill="#e9d8b2" stroke="none" opacity=".85">
+        <circle cx="150" cy="250" r="1.8"/><circle cx="196" cy="284" r="1.2"/><circle cx="230" cy="232" r="1.4"/><circle cx="288" cy="254" r="1.1"/>
+        <circle cx="1270" cy="300" r="1.6"/><circle cx="1312" cy="262" r="1.2"/><circle cx="1366" cy="278" r="1.3"/><circle cx="1396" cy="326" r="1.1"/>
+        <circle cx="240" cy="430" r="1.2"/><circle cx="278" cy="452" r="1"/><circle cx="304" cy="508" r="1.1"/>
+        <circle cx="1330" cy="470" r="1.2"/><circle cx="1286" cy="496" r="1"/><circle cx="1268" cy="550" r="1.1"/>
+      </g>
+    </g>
+    <rect y="760" width="1600" height="240" fill="url(#s-fog)"/>
+    <rect width="1600" height="1000" filter="url(#s-grain)" opacity=".13" style="mix-blend-mode:overlay"/>
+  </svg>
+  <div class="start__veil" aria-hidden="true"></div>
+  <div class="start__panel">
+    <svg class="start__crest" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <path d="M32 3 61 32 32 61 3 32Z" fill="none" stroke="currentColor" stroke-width="1" opacity=".7"/>
+      <path d="M32 13 51 32 32 51 13 32Z" fill="none" stroke="currentColor" opacity=".32"/>
+      <path d="M17 32c7-10 23-10 30 0-7 10-23 10-30 0Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="32" cy="32" r="4.4" fill="currentColor"/>
+      <circle cx="32" cy="32" r="8" fill="none" stroke="currentColor" opacity=".4"/>
+      <path d="M32 1v6M32 57v6M1 32h6M57 32h6" stroke="currentColor" opacity=".55"/>
+    </svg>
+    <p class="start__eyebrow">En las entrañas de la Bestia</p>
+    <h1 class="start__title" id="start-title">La Fortaleza</h1>
+    <p class="start__tagline">Una persona común. Un laberinto. Una Bestia.</p>
+    <nav id="start-menu" class="start__menu" aria-label="Menú principal">
+      <button class="start-option start-option--primary" id="start-new" type="button">
+        <span class="start-option__label">Nueva partida</span>
+        <span class="start-option__meta">Comenzar desde el exterior de la Fortaleza</span>
+      </button>
+      <button class="start-option" id="start-load" type="button">
+        <span class="start-option__label">Cargar partida</span>
+        <span class="start-option__meta" id="start-load-meta">No hay ninguna partida guardada</span>
+      </button>
+      <button class="start-option" id="start-intro" type="button">
+        <span class="start-option__label">Introducción</span>
+        <span class="start-option__meta">Leer el texto original de la Fortaleza</span>
+      </button>
+      <button class="start-option" id="start-advice" type="button">
+        <span class="start-option__label">Consejos</span>
+        <span class="start-option__meta">Advertencias y supersticiones de la Fortaleza</span>
+      </button>
+      <button class="start-option" id="start-sound" type="button" aria-pressed="true">
+        <span class="start-option__label">Sonido</span>
+        <span class="start-option__meta" id="start-sound-meta">Sonido activado</span>
+      </button>
+    </nav>
+    <p class="start__hint">↑ ↓ para elegir · Enter para confirmar</p>
+  </div>
+</div>
+
 <div id="modal-root"></div>
+
+<div id="track-hud" class="track-hud" hidden>
+  <div class="track-hud__head"><span>Rastro</span><span id="track-hud-progress"></span></div>
+  <div class="track-hud__next" id="track-hud-next">—</div>
+  <div class="track-hud__row">
+    <button class="btn" id="track-hud-step" type="button">Siguiente</button>
+    <button class="btn btn--primary" id="track-hud-run" type="button">Auto</button>
+    <button class="btn btn--danger" id="track-hud-stop" type="button">Detener</button>
+  </div>
+</div>
 <script>
 'use strict';
 
@@ -568,12 +985,12 @@ ROOMS[50] = {name:'el Jardín',desc:'Se podrían construir varias ciudades en su
    ═══════════════════════════════════════════════════════════════ */
 const TOTAL_ROOMS = 50;
 const MAX_WEIGHT  = 40;
-let R, G, ARMED = null, history = [], histIdx = -1;
+let R, G, ARMED = null, LAST_ROOM = null, history = [], histIdx = -1;
 
 const CONNECTORS    = { dar:'a', matar:'con', romper:'con', abrir:'con' };
 const TWO_REQUIRED  = ['dar'];
 const TWO_OPTIONAL  = ['matar','romper','abrir'];
-const INSTANT_VERBS = ['porciento','cls','ayuda'];
+const INSTANT_VERBS = ['porciento','cls','ayuda','consejos','exportar','sonido','ejecutar'];
 const CONFIRM_VERBS = ['terminar'];
 
 const DOOR_TYPES = ['link','openlink','dangerlink','dangerlink2','riddlelink'];
@@ -635,6 +1052,7 @@ function initGame(){
   syncAllDoors();
   G = { curr:1, bag:[], visited:new Set([1]), dead:false };
   ARMED = null;
+  LAST_ROOM = null;
   history = []; histIdx = -1;
 }
 
@@ -698,10 +1116,13 @@ const VERBS = {
   PESAR:'weigh',
   PORCIENTO:'percent',
   SALVAR:'save',CARGAR:'load',
+  EXPORTAR:'export',
   EJECUTAR:'exec',
   TERMINAR:'quit',ABANDONAR:'quit',
   CLS:'cls',MIAR:'cls',ORINAR:'piss',
-  AYUDA:'help'
+  AYUDA:'help',
+  CONSEJOS:'advice',
+  SONIDO:'sound'
 };
 
 function preprocess(s){
@@ -781,6 +1202,7 @@ function cmdGo(rest){
     } else {
       log('OUCH! Usted se ha golpeado las narices.','error');
       log('Trate de abrir antes.','hint');
+      SFX.play('ouch');
       return;
     }
   }
@@ -804,9 +1226,11 @@ function cmdGo(rest){
 function moveTo(dest){
   if (G.dead) return false;
   if (!R[dest]) { log('Error: destino inválido.','error'); return false; }
+  const firstVisit = !G.visited.has(dest);
   G.curr = dest;
   if (!G.visited.has(dest)) G.visited.add(dest);
-  showRoom();
+  showRoom(firstVisit);
+  SFX.play('step');
   return true;
 }
 
@@ -886,6 +1310,7 @@ function cmdBreak(rest){
   if (eqWords(obj.breaker, weapon)) {
     log('CRASSSHHH!!!','success');
     log('¡Usted ha descubierto algo!','success');
+    SFX.play('laserShoot');
     const idx = room.objs.indexOf(obj);
     room.objs.splice(idx,1);
     if (obj.reveals) room.objs.push(obj.reveals);
@@ -913,6 +1338,7 @@ function cmdKill(rest){
 
   if (obj.t === 'troll') {
     log('AAAAARRRGGGGG!!!','error');
+    SFX.play('rap');
     room.objs.splice(room.objs.indexOf(obj),1);
     renderSVG(); checkGoal();
     return;
@@ -920,6 +1346,7 @@ function cmdKill(rest){
   if (obj.t === 'guard') {
     if (eqWords(obj.lethalweap, weapon)) {
       if (obj.confession) log(obj.confession,'hint');
+      SFX.play('miniRap');
       room.objs.splice(room.objs.indexOf(obj),1);
       renderSVG(); checkGoal();
     } else {
@@ -1005,28 +1432,59 @@ function cmdPercent(){
   log(`Usted ha avanzado un ${Math.round(G.visited.size / TOTAL_ROOMS * 100)}%.`,'hint');
 }
 
+function buildSaveData(){
+  return {
+    version: 1,
+    savedAt: new Date().toISOString(),
+    curr: G.curr, bag: G.bag, visited: [...G.visited], dead: G.dead, rooms: R
+  };
+}
+
 function cmdSave(){
   try {
-    localStorage.setItem('fortaleza_save', JSON.stringify({
-      curr: G.curr, bag: G.bag, visited: [...G.visited], dead: G.dead, rooms: R
-    }));
+    localStorage.setItem('fortaleza_save', JSON.stringify(buildSaveData()));
     log('Partida salvada.','success');
   } catch(e) { log('Error al salvar: '+e.message,'error'); }
 }
 
+function exportFileName(){
+  const d = new Date();
+  const p = n => String(n).padStart(2,'0');
+  return 'fortaleza_' + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate())
+       + '_' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()) + '.json';
+}
+
+function cmdExport(){
+  try {
+    const blob = new Blob([JSON.stringify(buildSaveData(), null, 2)], {type:'application/json;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = exportFileName();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    log('Partida exportada como ' + a.download + '.','success');
+  } catch(e) { log('Error al exportar: '+e.message,'error'); }
+}
+
 function cmdLoad(){
   const saved = localStorage.getItem('fortaleza_save');
-  if (!saved) { log('No hay partida guardada.','error'); return; }
+  if (!saved) { log('No hay partida guardada.','error'); return false; }
   try {
     const st = JSON.parse(saved);
     R = st.rooms;
     G = { curr:st.curr, bag:st.bag, visited:new Set(st.visited), dead:st.dead };
     ARMED = null;
+    LAST_ROOM = null;
     syncAllDoors();
     clearLog();
     log('Partida cargada.','success');
+    hideStartScreen();
     showRoom();
-  } catch(e) { log('Error al cargar: '+e.message,'error'); }
+    return true;
+  } catch(e) { log('Error al cargar: '+e.message,'error'); return false; }
 }
 
 function cmdQuit(){ log('Usted se ha quitado la vida.','error'); die(); }
@@ -1045,7 +1503,8 @@ function cmdHelp(){
    '  interrogar / preguntar <personaje>',
    '  dar / regalar <objeto> a <personaje>',
    '  inventario · pesar <objeto> · porciento',
-   '  salvar · cargar · terminar · ayuda',
+   '  ejecutar (rastro .trk) · sonido [on|off]',
+   '  salvar · cargar · exportar · terminar · ayuda',
    '',
    'Consejo: pulse un botón de comando y haga clic sobre los objetos.'
   ].forEach(l => log(l,'hint'));
@@ -1054,14 +1513,16 @@ function cmdHelp(){
 /* ═══════════════════════════════════════════════════════════════
    EJECUTOR
    ═══════════════════════════════════════════════════════════════ */
-function execute(input){
+function execute(input, opts){
+  opts = opts || {};
+  if (!opts.fromTrack && TRACK_RUN) stopTrackRun('interrumpido por un comando manual');
   if (G.dead) return;
   const p = parse(input);
   logSep();
   log('> '+input,'cmd');
-  history.push(input); histIdx = -1;
+  if (!opts.fromTrack) { history.push(input); histIdx = -1; }
   if (p.err==='vacio') return;
-  if (p.verb === 'quit') { showConfirmTerminate(); return; }
+  if (p.verb === 'quit') { if (opts.fromTrack) return cmdQuit(); showConfirmTerminate(); return; }
   switch (p.verb) {
     case 'go':      return cmdGo(p.rest);
     case 'take':    return cmdTake(p.rest);
@@ -1077,10 +1538,14 @@ function execute(input){
     case 'weigh':   return cmdWeigh(p.rest);
     case 'percent': return cmdPercent();
     case 'save':    return cmdSave();
+    case 'export':  return cmdExport();
+    case 'exec':    return cmdExec();
+    case 'sound':   return cmdSound(p.rest);
     case 'load':    return showConfirmLoad();
     case 'cls':     return cmdCls();
     case 'piss':    return cmdPiss();
     case 'help':    return cmdHelp();
+    case 'advice':  return showAdvice();
     default: log('No le comprendo.','error');
   }
 }
@@ -1088,11 +1553,222 @@ function execute(input){
 /* ═══════════════════════════════════════════════════════════════
    COMANDOS ARMADOS
    ═══════════════════════════════════════════════════════════════ */
+let COMPLETION = null;
+
+const AUTO_CONNECTORS = ['con','a','diciendo','respondiendo','todo'];
+const AUTO_VERBS = [...new Set(Object.keys(VERBS).map(v => v.toLowerCase()))];
+
+function flashCmdbar(){
+  const bar = $('#cmdbar');
+  if (!bar) return;
+  bar.classList.remove('is-error');
+  void bar.offsetWidth;
+  bar.classList.add('is-error');
+  setTimeout(() => bar.classList.remove('is-error'), 260);
+}
+
+function autoUnique(list, q){
+  const out = [], seen = new Set();
+  for (const c of list) {
+    if (!c) continue;
+    if (!norm(c).startsWith(q)) continue;
+    const k = norm(c);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(c);
+  }
+  return out;
+}
+
+function autoNamePool(){
+  return [...R[G.curr].objs.map(o => o.name), ...G.bag.map(o => o.name)];
+}
+
+function autoWordPool(first){
+  if (first) return AUTO_VERBS;
+  const words = [];
+  for (const n of autoNamePool()) {
+    for (const w of String(n).split(/\s+/)) if (w) words.push(w);
+  }
+  return words.concat(AUTO_CONNECTORS);
+}
+
+function autoPhraseCandidates(tail){
+  const q = norm(tail);
+  if (!q) return [];
+  return autoUnique(autoNamePool(), q);
+}
+
+function autoWordCandidates(word, first){
+  const q = norm(word);
+  if (!q) return [];
+  return autoUnique(autoWordPool(first), q);
+}
+
+function wordAt(value, caret){
+  let start = caret, end = caret;
+  while (start > 0 && !/\s/.test(value[start-1])) start--;
+  while (end < value.length && !/\s/.test(value[end])) end++;
+  return { start, end, text: value.slice(start, end) };
+}
+
+function applyCompletion(cand){
+  const inp = $('#cmd-input');
+  const c = COMPLETION;
+  const value = c.base.slice(0, c.start) + cand + c.base.slice(c.end);
+  const caret = c.start + cand.length;
+  inp.value = value;
+  inp.focus();
+  inp.setSelectionRange(caret, caret);
+  c.lastValue = value;
+  c.lastCaret = caret;
+  if (ARMED) { ARMED = null; updateChipStates(); }
+}
+
+function autocomplete(dir){
+  const inp = $('#cmd-input');
+  const value = inp.value;
+  const caret = inp.selectionStart == null ? value.length : inp.selectionStart;
+  const step = dir < 0 ? -1 : 1;
+  let c = COMPLETION;
+  if (c && value === c.lastValue && caret === c.lastCaret) {
+    c.idx = (c.idx + step + c.list.length) % c.list.length;
+    applyCompletion(c.list[c.idx]);
+    return;
+  }
+
+  const tok = wordAt(value, caret);
+  const first = value.slice(0, tok.start).trim() === '';
+  if (!tok.text) { COMPLETION = null; flashCmdbar(); return; }
+
+  let start = tok.start, end = tok.end, list = [];
+  if (!first && caret === tok.end) {
+    const firstSpace = value.search(/\s/);
+    if (firstSpace >= 0) {
+      let argStart = firstSpace;
+      while (argStart < value.length && /\s/.test(value[argStart])) argStart++;
+      if (argStart < tok.start) {
+        const tail = value.slice(argStart, tok.end);
+        list = autoPhraseCandidates(tail);
+        if (list.length) { start = argStart; end = tok.end; }
+      }
+    }
+  }
+  if (!list.length) {
+    list = autoWordCandidates(tok.text, first);
+    start = tok.start; end = tok.end;
+  }
+  if (!list.length) { COMPLETION = null; flashCmdbar(); return; }
+
+  COMPLETION = {
+    base: value, start, end, list,
+    idx: dir < 0 ? list.length - 1 : 0,
+    lastValue: null, lastCaret: -1
+  };
+  applyCompletion(list[COMPLETION.idx]);
+}
+
+function recallLast(){
+  if (!history.length) { flashCmdbar(); return; }
+  if (ARMED) { ARMED = null; updateChipStates(); }
+  histIdx = -1;
+  setInput(history[history.length - 1]);
+  const inp = $('#cmd-input');
+  inp.focus();
+  inp.setSelectionRange(inp.value.length, inp.value.length);
+}
+
 function setInput(v){ $('#cmd-input').value = v; }
 
 function updateChipStates(){
   document.querySelectorAll('.chip[data-verb]').forEach(c => {
     c.classList.toggle('is-armed', !!ARMED && c.dataset.verb === ARMED.verb);
+  });
+  updateArmIndicators();
+}
+
+/* I_34 — indicador visual de armado: resalta los objetos compatibles con el
+   verbo armado y deja un anillo sobre la parte ya elegida. */
+const ARM_NS = 'http://www.w3.org/2000/svg';
+
+function armCompatibility(){
+  const room = [], bag = [];
+  if (!ARMED) return { room, bag };
+  const v = ARMED.verb, n = ARMED.parts.length;
+  const used = new Set(ARMED.parts);
+  const isNpc = o => o.t === 'troll' || o.t === 'guard';
+  const roomOk = o => {
+    if (used.has(o.name)) return false;
+    switch (v) {
+      case 'ir': return DOOR_TYPES.includes(o.t);
+      case 'coger': return o.t === 'thing';
+      case 'dejar': return false;
+      case 'abrir': return n === 0 && DOOR_TYPES.includes(o.t);
+      case 'romper': return n === 0 && o.t === 'hidden';
+      case 'matar': return n === 0 && isNpc(o);
+      case 'interrogar': return isNpc(o);
+      case 'dar': return n === 1 && isNpc(o);
+      default: return true;
+    }
+  };
+  const bagOk = o => {
+    if (used.has(o.name)) return false;
+    switch (v) {
+      case 'coger': case 'ir': case 'interrogar': return false;
+      case 'dejar': return true;
+      case 'dar': return n === 0;
+      case 'abrir': case 'romper': case 'matar': return n === 1;
+      default: return true;
+    }
+  };
+  R[G.curr].objs.forEach(o => { if (roomOk(o)) room.push(o.name); });
+  G.bag.forEach(o => { if (bagOk(o)) bag.push(o.name); });
+  return { room, bag };
+}
+
+function armMarker(el){
+  let bb;
+  try { bb = el.getBBox(); } catch (e) { return null; }
+  if (!bb || !isFinite(bb.x) || !isFinite(bb.y) || bb.width <= 0 || bb.height <= 0) return null;
+  const pad = Math.max(3, Math.min(8, Math.min(bb.width, bb.height) * 0.08));
+  const g = document.createElementNS(ARM_NS, 'g');
+  g.setAttribute('transform', el.getAttribute('transform') || '');
+  const r = document.createElementNS(ARM_NS, 'rect');
+  r.setAttribute('x', (bb.x - pad).toFixed(2));
+  r.setAttribute('y', (bb.y - pad).toFixed(2));
+  r.setAttribute('width', (bb.width + pad * 2).toFixed(2));
+  r.setAttribute('height', (bb.height + pad * 2).toFixed(2));
+  r.setAttribute('rx', Math.min(16, Math.max(5, Math.min(bb.width, bb.height) / 4)).toFixed(2));
+  r.setAttribute('class', 'arm-marker arm-marker--selected');
+  g.appendChild(r);
+  return g;
+}
+
+function updateArmIndicators(){
+  const compat = armCompatibility();
+  const roomSet = new Set(compat.room);
+  const bagSet = new Set(compat.bag);
+  const selected = new Set(ARMED ? ARMED.parts : []);
+
+  document.querySelectorAll('#room-viewport .obj').forEach(el => {
+    el.classList.toggle('is-arm-target', roomSet.has(el.dataset.name));
+    el.classList.toggle('is-arm-selected', selected.has(el.dataset.name));
+  });
+  document.querySelectorAll('#inventory .inv-item').forEach((li, i) => {
+    const name = G.bag[i] ? G.bag[i].name : '';
+    li.classList.toggle('is-arm-target', !!name && bagSet.has(name));
+    li.classList.toggle('is-arm-selected', !!name && selected.has(name));
+  });
+
+  const svg = document.querySelector('#room-viewport svg');
+  const layer = svg ? svg.querySelector('.arm-layer') : null;
+  if (!layer) return;
+  layer.replaceChildren();
+  if (!ARMED) return;
+  svg.querySelectorAll('.obj').forEach(el => {
+    if (!selected.has(el.dataset.name)) return;
+    const marker = armMarker(el);
+    if (marker) layer.appendChild(marker);
   });
 }
 
@@ -1143,9 +1819,9 @@ function clickObject(obj, source){
 
   const len = ARMED.parts.length;
   if (TWO_REQUIRED.includes(v) && len >= 2) return executeArmed();
-  if (TWO_REQUIRED.includes(v)) return;
+  if (TWO_REQUIRED.includes(v)) { updateArmIndicators(); return; }
   if (TWO_OPTIONAL.includes(v) && len >= 2) return executeArmed();
-  if (TWO_OPTIONAL.includes(v)) return;
+  if (TWO_OPTIONAL.includes(v)) { updateArmIndicators(); return; }
   if (len >= 1) executeArmed();
 }
 
@@ -1167,6 +1843,7 @@ function executeArmed(){
 function die(){
   if (G.dead) return;
   G.dead = true;
+  SFX.play('defeat');
   log('Lamento informarle que usted está muerto.','error');
   $('#status-mode').textContent = 'Muerto';
   setTimeout(()=>{
@@ -1192,6 +1869,7 @@ function checkGoal(){
 
 function win(){
   G.dead = true;
+  SFX.play('success');
   setTimeout(()=>{
     showModal(`
       <div class="modal" id="modal-win"><div class="modal__inner">
@@ -4824,6 +5502,56 @@ function getSprite(o){
   if (/^ant\d+$/.test(o.id)) return SPRITES.antorcha;
   if (o.t === 'guard' && /^(pulmones|estomago|corazon21|cerebro)$/.test(o.id)) return SPRITES.centro;
   return SPRITES['_' + o.t] || SPRITES._thing;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   CATÁLOGO DE SPRITES COMO <symbol> (I_36)
+   Cada sprite se dibuja una vez dentro de #sprite-defs y las
+   instancias de la escena lo reutilizan con <use>.
+   ══════════════════════════════════════════════════════════════ */
+const SPRITE_RAW_BY_FN = new WeakMap();
+const SPRITE_SYMBOL_IDS = new Map();
+
+function initSpriteSymbols(){
+  if (document.getElementById('sprite-defs')) return;
+  const raw = new Map();
+  for (const [key, fn] of Object.entries(SPRITES)) {
+    let markup = '';
+    try { markup = fn(); } catch (e) { markup = ''; }
+    if (typeof markup === 'string' && markup.trim()) raw.set(key, markup);
+  }
+  if (!raw.size) return;
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const host = document.createElementNS(NS, 'svg');
+  host.setAttribute('id', 'sprite-defs');
+  host.setAttribute('width', '0');
+  host.setAttribute('height', '0');
+  host.setAttribute('aria-hidden', 'true');
+  host.setAttribute('focusable', 'false');
+  host.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
+  const defs = document.createElementNS(NS, 'defs');
+  host.appendChild(defs);
+
+  for (const [key, markup] of raw) {
+    const id = 'sp-' + key.replace(/[^A-Za-z0-9_-]/g, '_');
+    const symbol = document.createElementNS(NS, 'symbol');
+    symbol.setAttribute('id', id);
+    symbol.setAttribute('overflow', 'visible');
+    symbol.setAttribute('data-sprite', key);
+    symbol.innerHTML = markup;
+    defs.appendChild(symbol);
+    SPRITE_SYMBOL_IDS.set(key, id);
+  }
+  document.body.appendChild(host);
+
+  for (const [key, markup] of raw) {
+    const id = SPRITE_SYMBOL_IDS.get(key);
+    const use = '<use class="sprite-use" data-sprite="' + key + '" href="#' + id + '"/>';
+    const fn = () => use;
+    SPRITE_RAW_BY_FN.set(fn, markup);
+    SPRITES[key] = fn;
+  }
 }
 
 /* ── Columna de mármol negro (Patio interior, hab. 4) ── */
@@ -27074,7 +27802,7 @@ function renderGroundShadow(o, pos){
 /* ═══════════════════════════════════════════════════════════════
    RENDERIZADO SVG (con sprites individuales)
    ═══════════════════════════════════════════════════════════════ */
-function renderSVG(){
+function renderSVG(announce){
   const room = R[G.curr];
   const W = 900, H = 600;
 
@@ -27148,9 +27876,22 @@ function renderSVG(){
     ${getBackground(room.svg, G.curr)}
     ${body}
     ${getForeground(room.svg, G.curr)}
+    <g class="arm-layer" aria-hidden="true"></g>
   </svg>`;
 
-  $('#room-viewport').innerHTML = svg;
+  const viewport = $('#room-viewport');
+  viewport.innerHTML = svg;
+  if (announce && LAST_ROOM !== null && LAST_ROOM !== G.curr) {
+    const toast = document.createElement('div');
+    toast.className = 'room-toast';
+    toast.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span');
+    label.textContent = room.name;
+    toast.appendChild(label);
+    viewport.appendChild(toast);
+    setTimeout(() => toast.remove(), 3200);
+  }
+  LAST_ROOM = G.curr;
 
   // Listener de click (ya existente)
   const tooltip = $('#svg-tooltip');
@@ -27182,6 +27923,7 @@ function renderSVG(){
       tooltip.classList.remove('is-visible');
     });
   });
+  updateArmIndicators();
 }
 
 
@@ -30379,7 +31121,7 @@ function renderSpecialLink(o, pos, isOpen, color, darker){
 /* ═══════════════════════════════════════════════════════════════
    PANELES
    ═══════════════════════════════════════════════════════════════ */
-function showRoom(){
+function showRoom(announce){
   const tip = $('#svg-tooltip');
   if (tip) tip.classList.remove('is-visible');
 
@@ -30397,7 +31139,7 @@ function showRoom(){
   body.className = 'room-desc__text';
   body.textContent = room.desc;
   desc.append(entry, body);
-  renderSVG();
+  renderSVG(announce);
   renderInventory();
   updateStatus();
   cmdLook();
@@ -30412,8 +31154,10 @@ function spriteBBox(spriteFn){
   const cached = SPRITE_BBOX.get(spriteFn);
   if (cached) return cached;
 
-  let markup = '';
-  try { markup = spriteFn(); } catch (e) { markup = ''; }
+  let markup = SPRITE_RAW_BY_FN.get(spriteFn);
+  if (!markup) {
+    try { markup = spriteFn(); } catch (e) { markup = ''; }
+  }
   const host = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   host.setAttribute('width', '120');
   host.setAttribute('height', '120');
@@ -30437,7 +31181,7 @@ function spriteBBox(spriteFn){
 
 function inventoryIconSVG(o, idx){
   const spriteFn = getSprite(o);
-  let markup = spriteFn ? spriteFn() : '';
+  let markup = SPRITE_RAW_BY_FN.get(spriteFn) || (spriteFn ? spriteFn() : '');
   const localIds = new Set();
   markup.replace(/\bid="([^"]+)"/g, (_, id) => { localIds.add(id); return ''; });
   const prefix = `inv${idx}_`;
@@ -30508,6 +31252,7 @@ function renderInventory(){
     else                 comment = `Usted podría cargar ${left} bolsas más.`;
   }
   $('#weight-comment').textContent = comment;
+  updateArmIndicators();
 }
 
 function updateStatus(){
@@ -30516,31 +31261,770 @@ function updateStatus(){
 }
 
 /* ═══════════════════════════════════════════════════════════════
+   SONIDO (Web Audio, réplica de SOUNDS.PAS)
+   ═══════════════════════════════════════════════════════════════ */
+const SOUND_KEY = 'fortaleza_sound';
+let SOUND_ENABLED = true;
+try { SOUND_ENABLED = localStorage.getItem(SOUND_KEY) !== 'off'; } catch(e) {}
+let INTRO_DONE = false;
+const AUDIO = { ctx:null, master:null };
+
+function soundSequence(name){
+  const rnd = n => Math.floor(Math.random() * n);
+  const laser = () => {
+    const out = [];
+    for (let i=15;i>=0;i--) out.push([300*i + rnd(Math.max(1,10*i)), 3, 1]);
+    return out;
+  };
+  const ouch = () => {
+    const out = [];
+    for (let i=100;i>=1;i--) out.push([5*i, rnd(4), rnd(2)]);
+    out.push([20, 200, 0]);
+    return out;
+  };
+  const funny = () => {
+    const out = [];
+    for (let j=4;j>=1;j--) {
+      const f = 10 + rnd(100)*j;
+      for (let i=0;i<=5;i++) out.push([20*f*i, 20, 10]);
+    }
+    return out;
+  };
+  switch (name) {
+    case 'laserShoot': return laser();
+    case 'step': {
+      const out = [];
+      for (let i=0;i<100;i++) out.push([300 + rnd(100), 0.5, 0]);
+      return out;
+    }
+    case 'ouch': return ouch();
+    case 'miniRap': {
+      const out = [];
+      out.push(...laser(), ...laser(), [20,100,0], ...laser(), [0,100,0], ...ouch(),
+               ...laser(), [50,200,0], ...laser(), ...laser(), ...laser(), [0,100,0],
+               ...ouch(), ...ouch());
+      return out;
+    }
+    case 'rap': {
+      const out = [];
+      out.push(...laser(), ...laser(), ...laser(), ...ouch(), [100,100,0],
+               ...laser(), ...ouch(), ...laser(), [0,100,0],
+               ...laser(), ...ouch(), ...laser(), [200,100,0]);
+      return out;
+    }
+    case 'funnyMusic': return funny();
+    case 'pause': {
+      const out = [];
+      for (let i=0;i<5;i++) out.push(...funny());
+      out.push(...laser(), ...laser(), ...laser(), ...ouch());
+      return out;
+    }
+    case 'thunder': {
+      const out = [];
+      for (let i=0;i<4;i++) out.push(...laser());
+      out.push(...ouch());
+      return out;
+    }
+    case 'success': {
+      const out = [];
+      for (let i=10;i<=390;i+=10) out.push([i, 2, 2]);
+      for (let i=0;i<100;i++) out.push([rnd(500), 4, 3]);
+      for (let i=1;i<=200;i++) {
+        const f = Math.round(1000*Math.abs(Math.sin(i/50)) - rnd(500));
+        out.push([Math.max(0, f), 4, 2]);
+      }
+      for (let i=0;i<300;i++) out.push([rnd(1000), 4, 3]);
+      for (let i=100;i<=3900;i+=100) out.push([i, 2, 2]);
+      return out;
+    }
+    case 'defeat': {
+      const out = [];
+      for (let i=400;i>=10;i--) out.push([i, 3, 1]);
+      return out;
+    }
+  }
+  return [];
+}
+
+function renderSoundSamples(seq, sampleRate){
+  let ms = 0;
+  for (const [f,on,off] of seq) ms += Math.max(0,on) + Math.max(0,off);
+  const length = Math.max(1, Math.ceil(ms/1000*sampleRate));
+  const data = new Float32Array(length);
+  let pos = 0;
+  for (const [f,on,off] of seq) {
+    const n = Math.round(Math.max(0,on)/1000*sampleRate);
+    if (f > 0 && n > 0) {
+      const freq = Math.min(f, sampleRate*0.45);
+      const period = Math.max(2, sampleRate/freq);
+      const fade = Math.max(1, Math.round(sampleRate*0.0015));
+      for (let i=0;i<n;i++) {
+        if (pos+i >= length) break;
+        const phase = (i % period) / period;
+        const edge = Math.min(1, Math.min(i, n-1-i)/fade);
+        data[pos+i] = (phase < 0.5 ? 0.6 : -0.6) * edge;
+      }
+    }
+    pos += n + Math.round(Math.max(0,off)/1000*sampleRate);
+  }
+  return data;
+}
+
+function ensureAudio(){
+  if (!SOUND_ENABLED) return null;
+  if (AUDIO.ctx) {
+    if (AUDIO.ctx.state === 'suspended' && AUDIO.ctx.resume) AUDIO.ctx.resume().catch(()=>{});
+    return AUDIO.ctx;
+  }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  try {
+    AUDIO.ctx = new AC();
+    AUDIO.master = AUDIO.ctx.createGain();
+    AUDIO.master.gain.value = 0.16;
+    AUDIO.master.connect(AUDIO.ctx.destination);
+  } catch(e) { AUDIO.ctx = null; AUDIO.master = null; }
+  return AUDIO.ctx;
+}
+
+function playSound(name){
+  if (!SOUND_ENABLED) return false;
+  const ctx = ensureAudio();
+  if (!ctx) return false;
+  const seq = soundSequence(name);
+  if (!seq.length) return false;
+  try {
+    const rate = ctx.sampleRate || 44100;
+    const data = renderSoundSamples(seq, rate);
+    const buf = ctx.createBuffer(1, data.length, rate);
+    buf.getChannelData(0).set(data);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect(AUDIO.master);
+    src.start();
+    return true;
+  } catch(e) { return false; }
+}
+
+function updateSoundButton(){
+  const b = document.getElementById('btn-sound');
+  if (!b) return;
+  b.textContent = SOUND_ENABLED ? '🔊' : '🔇';
+  b.title = SOUND_ENABLED ? 'Sonido (activado)' : 'Sonido (desactivado)';
+  b.setAttribute('aria-pressed', SOUND_ENABLED ? 'true' : 'false');
+}
+
+function setSoundEnabled(on){
+  SOUND_ENABLED = !!on;
+  try { localStorage.setItem(SOUND_KEY, SOUND_ENABLED ? 'on' : 'off'); } catch(e) {}
+  updateSoundButton();
+  if (SOUND_ENABLED) { ensureAudio(); playSound('step'); }
+}
+
+function cmdSound(rest){
+  const a = norm(rest || '');
+  if (['ON','SI','ACTIVAR','ENCENDER','1'].includes(a)) setSoundEnabled(true);
+  else if (['OFF','NO','DESACTIVAR','APAGAR','0'].includes(a)) setSoundEnabled(false);
+  else setSoundEnabled(!SOUND_ENABLED);
+  log(SOUND_ENABLED ? 'Sonido activado.' : 'Sonido desactivado.', 'hint');
+}
+
+const SFX = { play: name => playSound(name), isEnabled: () => SOUND_ENABLED };
+
+document.addEventListener('pointerdown', () => { if (SOUND_ENABLED) ensureAudio(); }, { once:true });
+document.addEventListener('keydown', () => { if (SOUND_ENABLED) ensureAudio(); }, { once:true });
+
+/* ═══════════════════════════════════════════════════════════════
+   RASTROS .TRK (réplica de Castle.SaveTrack / Castle.ExecTrack)
+   ═══════════════════════════════════════════════════════════════ */
+const TRACK_KEY = 'fortaleza_track_draft';
+const TRACK_DELAY = 320;
+let TRACK_RUN = null;
+
+function trackRawLines(text){
+  return String(text).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')
+    .split('\n').map(l => l.replace(/\s+$/, '')).filter(l => l.trim() !== '');
+}
+function trackCommandLines(text){
+  return String(text).replace(/\{[\s\S]*?\}/g, ' ').replace(/\r\n?/g, '\n')
+    .split('\n').map(l => l.trim()).filter(Boolean);
+}
+const CP850_HIGH =
+  'ÇüéâäàåçêëèïîìÄÅ' +
+  'ÉæÆôöòûùÿÖÜø£Ø×ƒ' +
+  'áíóúñÑªº¿®¬½¼¡«»' +
+  '░▒▓│┤╡╢╖╕╣║╗╝╜╛┐' +
+  '└┴┬├─┼╞╟╚╔╩╦╠═╬╧' +
+  '╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀' +
+  'ÓßÔÒõÕµþÞÚÛÙýÝ¯´' +
+  '\u00AD±‗¾¶§÷¸°¨·¹³²■\u00A0';
+function decodeCp850(bytes){
+  let out = '';
+  for (const b of bytes) {
+    if (b < 0x20) out += (b===9||b===10||b===13) ? String.fromCharCode(b) : ' ';
+    else if (b < 0x7F) out += String.fromCharCode(b);
+    else if (b === 0x7F) out += ' ';
+    else out += CP850_HIGH[b-0x80] || '?';
+  }
+  return out;
+}
+function decodeTrackBytes(arrayBuffer){
+  const bytes = new Uint8Array(arrayBuffer);
+  try {
+    return new TextDecoder('utf-8', { fatal:true }).decode(bytes);
+  } catch(e) {
+    return decodeCp850(bytes);
+  }
+}
+function loadTrackDraft(){
+  try { return localStorage.getItem(TRACK_KEY) || ''; } catch(e) { return ''; }
+}
+function saveTrackDraft(text){
+  try { localStorage.setItem(TRACK_KEY, text); } catch(e) {}
+}
+function trackStatus(msg, isError){
+  const el = document.getElementById('trk-status');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.toggle('is-error', !!isError);
+}
+function updateTrackStatus(){
+  const ed = document.getElementById('trk-editor');
+  if (!ed) return;
+  const raw = trackRawLines(ed.value).length;
+  const cmds = trackCommandLines(ed.value).length;
+  const el = document.getElementById('trk-status');
+  if (el) { el.textContent = cmds + ' comandos · ' + raw + ' líneas'; el.classList.remove('is-error'); }
+}
+function showTrackEditor(){
+  if (TRACK_RUN) stopTrackRun('editor de rastros abierto');
+  ARMED = null; updateChipStates(); setInput('');
+  showModal(`
+    <div class="modal" id="modal-track"><div class="modal__inner">
+      <h2 class="modal__title">Rastro de la partida</h2>
+      <p class="modal__sub">Un comando por línea. Se admiten comentarios { ... } y líneas en blanco.</p>
+      <div class="track-bar">
+        <label class="btn" for="trk-file">Cargar .trk</label>
+        <input type="file" id="trk-file" accept=".trk,.txt,text/plain" hidden>
+        <button class="btn" id="trk-save" type="button">Guardar .trk</button>
+        <button class="btn" id="trk-history" type="button">Historial</button>
+        <button class="btn" id="trk-clear" type="button">Limpiar</button>
+        <span class="track-status" id="trk-status"></span>
+      </div>
+      <textarea class="track-editor" id="trk-editor" spellcheck="false" wrap="off"
+        placeholder="{ Ejemplo: coger la maza y salir }&#10;mirar&#10;coger Maza&#10;ir Puerta principal"></textarea>
+      <div class="track-hint">Ctrl+Enter ejecuta todo · F8 ejecuta paso a paso</div>
+      <div class="modal__actions">
+        <button class="btn" id="trk-close" type="button">Cerrar</button>
+        <button class="btn" id="trk-step" type="button">Paso a paso</button>
+        <button class="btn btn--primary" id="trk-run" type="button">Ejecutar todo</button>
+      </div>
+    </div></div>`);
+  const ed = document.getElementById('trk-editor');
+  ed.value = loadTrackDraft();
+  ed.addEventListener('input', () => { saveTrackDraft(ed.value); updateTrackStatus(); });
+  ed.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); startTrack('run'); }
+    else if (e.key === 'F8') { e.preventDefault(); startTrack('step'); }
+  });
+  document.getElementById('trk-file').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    if (f) loadTrackFile(f);
+    e.target.value = '';
+  });
+  document.getElementById('trk-save').onclick = saveTrackFile;
+  document.getElementById('trk-history').onclick = fillTrackFromHistory;
+  document.getElementById('trk-clear').onclick = () => {
+    if (ed.value.trim() && !confirm('¿Vaciar el rastro?')) return;
+    ed.value = ''; saveTrackDraft(''); updateTrackStatus(); ed.focus();
+  };
+  document.getElementById('trk-close').onclick = () => {
+    const m = document.getElementById('modal-track'); if (m) m.remove();
+  };
+  document.getElementById('trk-step').onclick = () => startTrack('step');
+  document.getElementById('trk-run').onclick = () => startTrack('run');
+  updateTrackStatus();
+  ed.focus();
+}
+function cmdExec(){ showTrackEditor(); }
+async function loadTrackFile(file){
+  try {
+    const text = decodeTrackBytes(await file.arrayBuffer());
+    const ed = document.getElementById('trk-editor');
+    if (!ed) return;
+    ed.value = text.replace(/\r\n?/g, '\n');
+    saveTrackDraft(ed.value);
+    const n = trackCommandLines(text).length;
+    updateTrackStatus();
+    trackStatus('Cargado ' + file.name + ': ' + n + ' comandos.');
+  } catch(e) {
+    trackStatus('No se pudo leer el archivo: ' + e.message, true);
+  }
+}
+function fillTrackFromHistory(){
+  const ed = document.getElementById('trk-editor');
+  if (!ed) return;
+  const skip = new Set(['MIRAR','OBSERVAR','VER','LEER','INVENTARIO','INTERROGAR','PREGUNTAR',
+    'PESAR','PORCIENTO','AYUDA','CONSEJOS','SONIDO','SALVAR','CARGAR','EXPORTAR','EJECUTAR',
+    'CLS','MIAR','ORINAR','TERMINAR','ABANDONAR']);
+  const lines = [];
+  for (const cmd of history) {
+    const first = norm(cmd).split(/\s+/)[0];
+    if (!skip.has(first)) lines.push(cmd);
+  }
+  if (!lines.length) { trackStatus('No hay comandos relevantes en el historial.', true); return; }
+  if (ed.value.trim() && !confirm('¿Reemplazar el contenido del editor por el historial?')) return;
+  const d = new Date();
+  const p = n => String(n).padStart(2,'0');
+  ed.value = ['{ Historial de la partida — ' + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + ' }', ...lines].join('\n');
+  saveTrackDraft(ed.value);
+  updateTrackStatus();
+  trackStatus('Historial volcado: ' + lines.length + ' comandos relevantes.');
+}
+function trackSaveText(){
+  const ed = document.getElementById('trk-editor');
+  const lines = trackRawLines(ed ? ed.value : '');
+  return lines.length ? lines.join('\r\n') + '\r\n' : '';
+}
+function trackFileName(){
+  const d = new Date();
+  const p = n => String(n).padStart(2,'0');
+  return 'fortaleza_' + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate())
+       + '_' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()) + '.trk';
+}
+function saveTrackFile(){
+  const text = trackSaveText();
+  if (!text) { trackStatus('El rastro está vacío.', true); return; }
+  try {
+    const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = trackFileName();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    trackStatus('Rastro guardado como ' + a.download + '.');
+  } catch(e) { trackStatus('Error al guardar: ' + e.message, true); }
+}
+function startTrack(mode){
+  const ed = document.getElementById('trk-editor');
+  const lines = trackCommandLines(ed ? ed.value : '');
+  if (!lines.length) { trackStatus('Escriba al menos un comando.', true); return; }
+  if (G.dead) { trackStatus('La partida ha terminado; inicie una nueva para ejecutar el rastro.', true); return; }
+  if (TRACK_RUN) stopTrackRun('reiniciado');
+  const m = document.getElementById('modal-track'); if (m) m.remove();
+  TRACK_RUN = { lines, idx:0, mode, timer:null };
+  showTrackHud();
+  log('Rastro cargado: ' + lines.length + ' comandos.', 'hint');
+  if (mode === 'step') { updateTrackHud(); }
+  else { log('Ejecutando el rastro...', 'hint'); scheduleTrack(0); }
+}
+function scheduleTrack(delay){
+  if (!TRACK_RUN) return;
+  TRACK_RUN.timer = setTimeout(runTrackNext, delay);
+}
+function runTrackNext(){
+  const t = TRACK_RUN;
+  if (!t) return;
+  t.timer = null;
+  if (t.idx >= t.lines.length) { trackDone(); return; }
+  const cmd = t.lines[t.idx++];
+  execute(cmd, { fromTrack:true });
+  if (t.idx >= t.lines.length) { trackDone(); return; }
+  if (G.dead) { stopTrackRun('la partida ha terminado'); return; }
+  if (document.querySelector('.modal')) { stopTrackRun('hay un cuadro de diálogo abierto'); return; }
+  updateTrackHud();
+  if (t.mode === 'run') scheduleTrack(TRACK_DELAY);
+}
+function trackDone(){
+  if (!TRACK_RUN) return;
+  const n = TRACK_RUN.lines.length;
+  log('Rastro completado (' + n + ' comandos).','success');
+  closeTrackRun();
+}
+function stopTrackRun(reason){
+  if (!TRACK_RUN) return;
+  if (reason) log('Rastro detenido: ' + reason + '.','hint');
+  closeTrackRun();
+}
+function closeTrackRun(){
+  if (TRACK_RUN && TRACK_RUN.timer) clearTimeout(TRACK_RUN.timer);
+  TRACK_RUN = null;
+  updateTrackHud();
+}
+function showTrackHud(){
+  const hud = document.getElementById('track-hud');
+  if (hud) hud.hidden = false;
+  updateTrackHud();
+}
+function updateTrackHud(){
+  const hud = document.getElementById('track-hud');
+  if (!hud) return;
+  hud.hidden = !TRACK_RUN;
+  if (!TRACK_RUN) return;
+  const t = TRACK_RUN;
+  const prog = document.getElementById('track-hud-progress');
+  if (prog) prog.textContent = t.idx + ' / ' + t.lines.length;
+  const next = document.getElementById('track-hud-next');
+  if (next) next.textContent = '▸ ' + (t.lines[t.idx] || '—');
+  const step = document.getElementById('track-hud-step');
+  if (step) step.disabled = G.dead;
+  const run = document.getElementById('track-hud-run');
+  if (run) run.disabled = G.dead || (t.mode === 'run' && !!t.timer);
+}
+function trackHudStep(){
+  if (!TRACK_RUN) return;
+  if (TRACK_RUN.timer) { clearTimeout(TRACK_RUN.timer); TRACK_RUN.timer = null; }
+  TRACK_RUN.mode = 'step';
+  runTrackNext();
+}
+function trackHudAuto(){
+  if (!TRACK_RUN || TRACK_RUN.timer) return;
+  TRACK_RUN.mode = 'run';
+  scheduleTrack(0);
+  updateTrackHud();
+}
+function trackHudStop(){ stopTrackRun('detenido por el jugador'); }
+
+/* ═══════════════════════════════════════════════════════════════
    MODALES
    ═══════════════════════════════════════════════════════════════ */
 function showModal(html){ $('#modal-root').innerHTML = html; }
 
-function showIntro(){
+/* ═══════════════════════════════════════════════════════════════
+   LECTOR PAGINADO: INTRODUCCIÓN Y CONSEJOS ORIGINALES
+   ═══════════════════════════════════════════════════════════════ */
+const INTRO_LINES = [
+  "",
+  "Usted es una persona común, sumergida en una vida rutinaria y mediocre. Día",
+  "tras día espera que algo interesante aparezca en su camino. Una mañana, luego",
+  "de haber leído el periódico, encuentra una carta junto a la puerta. Desde la",
+  "sala se acerca un ruido de tacones. Usted rompe el sobre y guarda",
+  "nerviosamente la carta en un bolsillo. Su pareja acaba de pasar.",
+  "Ahora está a solas. Usted despliega el papel y comienza a leer.",
+  "",
+  " \"Estimado señor:",
+  "  Tengo el alto honor de comunicarle que usted ha sido designado para cumplir",
+  "  una de las misiones más importantes de la historia del hombre: Eliminar a",
+  "  la Bestia.",
+  "",
+  "Usted levanta los ojos y se pregunta \"¿Quién será la Bestia esa? Debe ser",
+  "algún presidiario que ha escapado, o un narcotraficante\". Usted continúa",
+  "leyendo.",
+  "",
+  " \"La Bestia es una de las criaturas más temidas y misteriosas del universo.",
+  "  Según varios informes que nos han llegado últimamente, habita un lugar",
+  "  llamado la Fortaleza, aunque hay quienes dicen que la Bestia y la",
+  "  Fortaleza son una misma cosa. Nadie ha visto a la Bestia (quienes lo",
+  "  hicieron no pudieron contarlo nunca). Solo sabemos que la Fortaleza",
+  "  aparece todos los martes 24 de abril en los años bisiestos, o sea,",
+  "  casi nunca.",
+  "  Su misión es: adentrarse en la Fortaleza y matar a la Bestia. Nada más.",
+  "",
+  "  Tenga preparada una muda de ropa (ropa de trabajo preferiblemente) para",
+  "  cuando vayamos a buscarlo.",
+  "",
+  "",
+  "                                            General X",
+  "                                 Jefe de la Oficina de Casualidades\"",
+  "",
+  "",
+  "Usted guarda el papel lentamente. No puede creer lo que está ocurriendo.",
+  "¿Por qué yo?, se pregunta.",
+  "Hay que ver las vueltas que da la vida. Varios minutos antes usted estaba",
+  "ansioso de que ocurriese algo especial. Debía estar satisfecho.",
+  "Uno no sabe con cuál se gana y con cuál se pierde.",
+  "",
+  ""
+];
+const ADVICE_LINES = [
+  "",
+  "La Fortaleza es un juego hecho a la medida de su inteligencia (esto no es",
+  "un spot de TV en TV). Se supone que mientras más inteligente sea usted, más",
+  "fácil le será dominar los objetivos del juego. Sin embargo, hay otro aspecto",
+  "que puede compensar la falta de inteligencia: el método (desgraciadamente,",
+  "en la vida real ocurre lo mismo). Ambas fortalezas están concebidas de forma",
+  "que ningún detalle escape al ojo metódico.",
+  "",
+  "El método surge de la misma práctica, pero la práctica puede ser desagradable",
+  "hasta no tener un método elaborado. Es un círculo vicioso. Como la Fortaleza",
+  "es un juego y se supone que la gente se entretenga, he decidido brindar algo",
+  "equivalente a un método para los principiantes. Se parece mucho a una receta",
+  "de cocina, o a un texto de ingeniería. En realidad, no son más que algunos",
+  "consejos.",
+  "",
+  "Gran Método Infalible Para Resolver Fortalezas:",
+  "",
+  "  Regla 1: Tenga siempre lápiz y papel a mano.",
+  "",
+  "  Regla 2: Asegúrese de que el lápiz tenga punta en todo momento.",
+  "",
+  "  Regla 3: Vaya llevando un diagrama donde represente los distintos lugares",
+  "           que visite y las relaciones entre ellos (puertas, etc). De no",
+  "           seguir esta regla puede perderse en la Fortaleza hasta el punto de",
+  "           no encontar la forma de pararse de la silla y apagar la máquina.",
+  "",
+  "  Regla 4: Trate de observar todas las cosas. Hágalo teniendo en cuenta el",
+  "           siguiente orden de prioridad:",
+  "",
+  "           1- Cosas inanimadas",
+  "           2- Cosas vivas",
+  "           3- Puertas y uniones en general",
+  "",
+  "  Regla 5: En esta regla se dan algunas bases de cómo diferenciar las",
+  "           cosas conque usted se puede tropezar dentro de la Fortaleza.",
+  "           Estos métodos funcionan siempre, con algunas excepciones.",
+  "",
+  "           (1)- Cosas inanimadas: Se pueden coger, a no ser que pesen dema-",
+  "                siado. Entonces el mensaje \"Sería mucho peso.\" es mostrado.",
+  "                Otra forma, que nunca falla, es preguntarles o tratar de",
+  "                matarlas.",
+  "",
+  "           (2)- Cosas que esconden otras cosas:",
+  "                Son como las anteriores, pero no pueden cogerse. Usted debe",
+  "                romperlas con algún objeto específico (que debe descubrir)",
+  "                para tener acceso al objeto que esconden.",
+  "",
+  "           (3)- Las cosas vivas pueden dividirse en dos grandes grupos:",
+  "                las que están de su parte y las que están contra usted.",
+  "                A los primeros usted debe interrogarlos (entre otras cosas)",
+  "                para determinar en qué los puede ayudar. Siempre la ayuda",
+  "                se reduce a entregarles cierto objeto, el problema es",
+  "                descubrir qué es lo que necesitan. Después de haberle",
+  "                entregado el objeto, vuelva a interrogarlo y obtendrá alguna",
+  "                información valiosa.",
+  "                A los integrantes del segundo grupo debe matarlos. No tenga",
+  "                piedad. Generalmente cuando están agonizando confiesan algo",
+  "                interesante. La mayoría de las veces usted debe descubrir",
+  "                el arma que debe usar, puesto que cualquier objeto no sirve.",
+  "                Cuando se les interroga nunca responden.",
+  "",
+  "           (4)- Las uniones (puertas, puentes, caminos, etc): Si no logra",
+  "                reconocerlas por el nombre, use el comando \"terminar\" y",
+  "                no vuelva a tocar la Fortaleza otra vez.",
+  "",
+  "  Regla 6: Las uniones pueden estar abiertas o cerradas. Para abrirlas",
+  "           use el comando \"abrir\". Algunas necesitan palabras mágicas para",
+  "           abrirlas, y otras veces se verá obligado a resolver acertijos.",
+  "",
+  "  Regla 7: Existen algunas uniones que deben cruzarse cumpliendo algún",
+  "           requerimiento. Unas veces no puede cruzar si no lleva cierto",
+  "           objeto, y otras veces un objeto se puede hacer indispensable",
+  "           para poder atravesar la unión.",
+  "           Cuál objeto usar y cuál no, es algo que usted debe inferir a",
+  "           partir de sus observaciones y de las cosas que le hayan dicho.",
+  "",
+  "  Regla 8: Trate de acumular las cosas que encuentre en lugares céntricos.",
+  "           Así, si se ve necesitado de algún objeto que no lleva consigo,",
+  "           no se verá obligado a viajar tanto.\u0000",
+  "",
+  "",
+  "A continuación se explicarán todos los aspectos del vocabulario:",
+  "",
+  "  Los artículos \"el\" y \"la\", y la preposición \"por\" se desprecian siempre.",
+  "  Las tildes pueden ser omitidas.",
+  "",
+  "  ■ Para moverse: Ir, Atravesar, Cruzar.",
+  "    A continuación se especifica el nombre de la unión que se desea cruzar.",
+  "    Si la puerta no necesita de alguna palabra clave, se abre sin necesidad",
+  "    de ordenarlo explícitamente.",
+  "    Ejemplos: ir puerta / ir por la puerta / cruzar la puerta",
+  "",
+  "  ■ Para mirar el lugar: Mirar, Observar.",
+  "",
+  "  ■ Para mirar una cosa: Mirar, Ver, Leer.",
+  "    A continuación se especifica el nombre del objeto que se desea ver.",
+  "    Ejemplos: mirar tal cosa / leer la carta",
+  "",
+  "  ■ Para romper: Romper, Forzar, Destrozar.",
+  "    Luego va el objeto que se quiere romper, después la palabra \"con\" y al",
+  "    final el objeto que se usará para romper el otro.",
+  "    Ejemplos: romper el busto con la maza / romper vaso con piedra",
+  "",
+  "  ■ Para coger algo: Coger, Tomar.",
+  "    A continuación se pone el objeto que se desea coger.",
+  "    Ejemplos: coger tal cosa / tomar tal cosa",
+  "",
+  "  ■ Para dejar: Dejar, Soltar.",
+  "    Luego va el objeto. Si se pone \"todo\", usted se imagina qué pasa.",
+  "    Ejemplos: dejar tal cosa / dejar todo",
+  "",
+  "  ■ Para interrogar: Interrogar, Preguntar.",
+  "    A continuación se especifica el nombre del individuo que usted desea",
+  "    interrogar.",
+  "    Ejemplo: interrogar al mudo / preguntar al sordo",
+  "",
+  "  ■ Para abrir: Abrir.",
+  "    A continuación se especifica la unión que desea abrir. Si va a usar",
+  "    palabras mágicas añada \"diciendo\" y ponga luego las palabras. Si va a",
+  "    responder un acertijo use \"respondiendo\" antes de la respuesta.",
+  "    En realidad, \"diciendo\" es equivalente a \"respondiendo\" y ambos pueden",
+  "    ser sustituidos por \"con\".",
+  "    Ejemplos: abrir tal puerta diciendo abra cadabra",
+  "              abrir tal puerta con abra cadabra",
+  "              abrir tal puerta respondiendo el numero del carnet",
+  "              abrir tal puerta con el numero del carnet",
+  "",
+  "  ■ Para matar: Matar, Asesinar.",
+  "    La sintaxis es similar a la de romper. El arma homicida puede ser obviada.",
+  "    Ejemplos: asesinar caperucita roja / matar al lobo con la escopeta",
+  "",
+  "  ■ Para dar: Dar, Regalar.",
+  "    Luego se especifica el objeto que se va a dar y después a quién se le va",
+  "    a entregar. Ambas cosas deben estar separadas por una \"a\".",
+  "    Como es lógico, el objeto que usted pretende entregar debe estar entre",
+  "    sus pertenencias.",
+  "    Ejemplo: dar veneno a la abuelita",
+  "             dar la botella de vino a borracho",
+  "             dar botella de vino a el borracho",
+  "             (En el último ejemplo el arcaísmo es inevitable, recuerde que",
+  "             el uso de \"a\" es obligatorio).",
+  "",
+  "  ■ Para listar sus pertenencias: Inventario.",
+  "    Al lado del nombre de cada uno de los objetos que usted lleva consigo",
+  "    aparece cuánto pesa, expresados en \"bolsas de arena del Río Negro\".",
+  "    Para que tenga una idea exacta de lo que pesa una \"bolsa\", le diré que",
+  "    es equivalente a la octava parte de un tubo de luz fría lleno de agua.",
+  "",
+  "  ■ Para salvar el rastro: Salvar.",
+  "    A continuación la Fortaleza le pregunta: \"¿Nombre del fichero rastro?\".",
+  "    En el fichero rastro se almacenan todos los comandos tecleados por usted",
+  "    hasta el momento, todos menos los que no afectan el estado de la Fortaleza",
+  "    (mirar, ver, inventario, interrogar, etc). Esta lista de comandos puede",
+  "    ser ejecutada en cualquier momento.",
+  "    Como usted verá con el tiempo, los rastros son una de las herramientas",
+  "    más útiles cuando se está resolviendo una Fortaleza. Como son un fichero",
+  "    texto, pueden ser editados en cualquier momento.",
+  "    Se permiten comentarios tipo Pascal \"{ }\".",
+  "",
+  "  ■ Para ejecutar el rastro: Ejecutar.",
+  "    El procedimiento ulterior es similar al de \"salvar\". Si se especifica el",
+  "    nombre del fichero rastro en la línea de parámetros, pasa lo que ustedes",
+  "    saben.",
+  "    Añadiendo /i- se anula la visualización de los textos mientras se ejecuta",
+  "    el rastro.",
+  "",
+  "  ■ Para pesar un objeto: Pesar.",
+  "    A continuación debe poner el nombre del objeto que desea pesar y, como es",
+  "    lógico, debe tener una balanza.",
+  "",
+  "  ■ Para tener una idea de cúanto le falta: Porciento.",
+  "    Le indica qué porciento de la Fortaleza ha recorido hasta el momento.",
+  "    El porciento se calcula así:",
+  "",
+  "                       habitaciones visitadas",
+  "                  % = ───────────────────────── x 100",
+  "                        total de habitaciones",
+  "",
+  "    Este porciento no es un indicador exacto de cuán cerca de la solución",
+  "    se encuentra. Usted puede haber recorrido la Fortaleza entera (entonces el",
+  "    porciento sería 100) y no tener idea de qué hacer para ganar. Eso pasa.",
+  "",
+  "  ■ Para terminar: Terminar, Abandonar.",
+  "    Este comando termina provocando su muerte. También puede interrumpir",
+  "    el juego presionando Crtl+Break, y así podrá continuar con vida.",
+  "",
+  " El editor de comandos:",
+  "",
+  "   El editor de comandos soporta la mayoría de las funciones tradicionales, como",
+  "   insertar, sobreescribir, borrar, etc. También se puede acceder, con las",
+  "   teclas cursor-arriba y cursor-abajo, a los distintos comandos que han sido",
+  "   almacenados en el rastro. Si usted teclea algo y luego oprime estas teclas,",
+  "   el editor buscará sólo los textos que comiencen así. Si desea rectificar",
+  "   algún error, con F1 y F3 puede repetir el último comando escrito. Ctrl-L",
+  "   le permite introducir un nuevo papiro (el equivalente del CLS del sist. op.)",
+  "   Con [Alt] y algunas teclas podrá insertar muchos de los comandos; ejemplos:",
+  "   Alt+M para \"matar \", Alt+Q \"terminar'^Y'\", F2 \"salvar'^Y'\", F9 \"ejecutar'^Y'\"",
+  "   Deben agradecerle el editor a Jorge Romero, el \"Vac-Ace\".",
+  "",
+  " Requerimientos técnicos:",
+  "",
+  "   Se ha tratado de que la Fortaleza corra lo mismo en una XT \"luz-brillante\"",
+  "   que en un 486 a 50 MHz y con un display XGA. Sería aconsejable tener más",
+  "   de 256 Kbytes de memoria a la hora de correr el juego.",
+  "   Si puede conseguirse un display EGA (o superior), hágalo sin pensarlo dos",
+  "   veces. El juego hace cierto cambios, solo posibles en estos tipos de",
+  "   display, que ayudan a crear una atmósfera a tono con lo que está",
+  "   ocurriendo.",
+  "",
+  " Terminaremos con el comercial de siempre:",
+  "",
+  "   La Fortaleza es un juego abierto. Por esto, todas las sugerencias son",
+  "   bienvenidas. Es probable que usted desee crear su propio juego, con",
+  "   características similares a las de la Fortaleza.",
+  "   Puede contactar al autor:",
+  "",
+  "",
+  "                                    Miguel Enrique Cepero [[]]",
+  "                                    Instituto de Informática",
+  "                                    Universidad Central de Las Villas.",
+  "",
+  "",
+  "   La Fortaleza es un producto de Merchise Software, que no se dedica a hacer",
+  "   jueguitos solamente.",
+  "",
+  "",
+  "",
+  ""
+];
+let READER = null;
+
+function openReader(title, lines, opts){
+  opts = opts || {};
+  READER = {
+    title, lines,
+    closeLabel: opts.closeLabel || 'Cerrar',
+    onClose: opts.onClose || null
+  };
   showModal(`
-    <div class="modal" id="modal-intro"><div class="modal__inner">
-      <h2 class="modal__title">◈ La Fortaleza ◈</h2>
-      <p class="modal__sub">En las entrañas de la Bestia</p>
-      <div class="modal__text" style="max-height:50vh;overflow-y:auto">Usted es un hombre común, sumergido en una vida rutinaria y mediocre. Una mañana encuentra una carta junto a la puerta.
-
-"Estimado señor: Tengo el alto honor de comunicarle que usted ha sido designado para cumplir una de las misiones más importantes de la historia del hombre: Eliminar a la Bestia.
-
-La Bestia es una de las criaturas más temidas y misteriosas del universo. Habita un lugar llamado la Fortaleza, aunque hay quienes dicen que la Bestia y la Fortaleza son una misma cosa. Nadie ha visto a la Bestia (quienes lo hicieron no pudieron contarlo nunca).
-
-Su misión es: adentrarse en la Fortaleza y matar a la Bestia. Nada más.
-
-                                              General X
-                                   Jefe de la Oficina de Casualidades"
-
-Objetivo: destruir los Centros de los pulmones, estómago, corazón y cerebro, y eliminar al Troll de los Baños de la Bestia. Solo entonces habrá vencido.</div>
+    <div class="modal" id="modal-reader"><div class="modal__inner">
+      <h2 class="modal__title">${title}</h2>
+      <div class="reader" id="reader-text" tabindex="0"></div>
+      <div class="reader__hint">Desplácese para leer todo el texto · Esc para cerrar</div>
       <div class="modal__actions">
-        <button class="btn btn--primary" onclick="document.getElementById('modal-intro').remove(); newGame()">Comenzar</button>
+        <button class="btn btn--primary" id="reader-close" type="button">${READER.closeLabel}</button>
       </div>
     </div></div>`);
+  document.getElementById('reader-close').onclick = closeReader;
+  renderReader();
+  const box = document.getElementById('reader-text');
+  if (box) box.focus();
+}
+
+function renderReader(){
+  if (!READER) return;
+  const box = document.getElementById('reader-text');
+  if (box) {
+    box.textContent = READER.lines.join('\n');
+    box.scrollTop = 0;
+  }
+}
+
+function closeReader(){
+  if (!READER) return;
+  const onClose = READER.onClose;
+  READER = null;
+  const m = document.getElementById('modal-reader');
+  if (m) m.remove();
+  if (onClose) onClose();
+}
+
+function showIntro(opts){
+  opts = opts || {};
+  openReader('Introducción', INTRO_LINES, {
+    closeLabel: opts.closeLabel || 'Comenzar',
+    onClose: opts.onClose || (() => newGame())
+  });
+}
+
+function showAdvice(opts){
+  opts = opts || {};
+  openReader('Consejos', ADVICE_LINES, {
+    closeLabel: 'Cerrar',
+    onClose: opts.onClose || null
+  });
 }
 
 function showHelp(){
@@ -30557,7 +32041,8 @@ romper / forzar / destrozar &lt;objeto&gt; [con &lt;herramienta&gt;]
 interrogar / preguntar &lt;personaje&gt;
 dar / regalar &lt;objeto&gt; a &lt;personaje&gt;
 inventario · pesar &lt;objeto&gt; · porciento
-salvar · cargar · terminar · ayuda
+ejecutar (rastro .trk) · sonido [on|off]
+salvar · cargar · exportar · terminar · ayuda
 
 Consejo: pulse un botón de comando y haga clic sobre los objetos.</div>
       <div class="modal__actions">
@@ -30662,18 +32147,276 @@ function showMap(){
 }
 
 /* ═══════════════════════════════════════════════════════════════
+   PANTALLA INICIAL (I_35)
+   ═══════════════════════════════════════════════════════════════ */
+let START_VISIBLE = false;
+
+const EYE = {
+  x: 0, y: 0, tx: 0, ty: 0,
+  lastPointer: 0, raf: 0, lastFrame: 0,
+  blinkTimer: 0, blinkEnd: 0, doubleTimer: 0,
+  reduced: false
+};
+
+function scheduleBlink(){
+  clearTimeout(EYE.blinkTimer);
+  if (!START_VISIBLE || EYE.reduced) return;
+  EYE.blinkTimer = setTimeout(blinkEye, 3250 + Math.random() * 6000);
+}
+
+function blinkEye(){
+  if (!START_VISIBLE || EYE.reduced) return;
+  const inner = document.querySelector('.start__eye-inner');
+  if (!inner) return;
+  inner.classList.add('is-blinking');
+  EYE.blinkEnd = setTimeout(() => {
+    inner.classList.remove('is-blinking');
+    if (Math.random() < 0.2) {
+      EYE.doubleTimer = setTimeout(() => {
+        if (!START_VISIBLE || EYE.reduced) return;
+        inner.classList.add('is-blinking');
+        EYE.blinkEnd = setTimeout(() => inner.classList.remove('is-blinking'), 90);
+        scheduleBlink();
+      }, 135);
+    } else {
+      scheduleBlink();
+    }
+  }, 95);
+}
+
+function stopEyeLife(){
+  cancelAnimationFrame(EYE.raf);
+  EYE.raf = 0;
+  clearTimeout(EYE.blinkTimer);
+  EYE.blinkTimer = 0;
+  clearTimeout(EYE.blinkEnd);
+  EYE.blinkEnd = 0;
+  clearTimeout(EYE.doubleTimer);
+  EYE.doubleTimer = 0;
+  const inner = document.querySelector('.start__eye-inner');
+  if (inner) inner.classList.remove('is-blinking');
+  const gaze = document.querySelector('.start__gaze');
+  if (gaze) gaze.setAttribute('transform', 'translate(0 0)');
+  EYE.x = 0; EYE.y = 0; EYE.tx = 0; EYE.ty = 0; EYE.lastPointer = 0; EYE.lastFrame = 0;
+}
+
+function startEyeLife(){
+  stopEyeLife();
+  if (EYE.reduced) return;
+  const gaze = document.querySelector('.start__gaze');
+  const art = document.querySelector('.start__art');
+  if (!gaze || !art) return;
+  scheduleBlink();
+  const tick = now => {
+    if (!START_VISIBLE || EYE.reduced) return;
+    if (!EYE.lastPointer || now - EYE.lastPointer > 2600) {
+      EYE.tx = Math.sin(now / 2400) * 13;
+      EYE.ty = Math.cos(now / 3300) * 8;
+    }
+    if (!EYE.lastFrame) EYE.lastFrame = now;
+    const step = Math.min(64, now - EYE.lastFrame) / 16.667;
+    EYE.lastFrame = now;
+    const k = 1 - Math.pow(1 - 0.085, step);
+    EYE.x += (EYE.tx - EYE.x) * k;
+    EYE.y += (EYE.ty - EYE.y) * k;
+    gaze.setAttribute('transform', 'translate(' + EYE.x.toFixed(2) + ' ' + EYE.y.toFixed(2) + ')');
+    EYE.raf = requestAnimationFrame(tick);
+  };
+  EYE.raf = requestAnimationFrame(tick);
+}
+
+function aimEye(clientX, clientY){
+  if (!START_VISIBLE || EYE.reduced) return;
+  const art = document.querySelector('.start__art');
+  if (!art || !art.getScreenCTM) return;
+  const pt = art.createSVGPoint();
+  pt.x = 800; pt.y = 330;
+  const center = pt.matrixTransform(art.getScreenCTM());
+  const nx = Math.max(-1, Math.min(1, (clientX - center.x) / (innerWidth * 0.42)));
+  const ny = Math.max(-1, Math.min(1, (clientY - center.y) / (innerHeight * 0.42)));
+  EYE.tx = nx * 46;
+  EYE.ty = ny * 25;
+  EYE.lastPointer = performance.now();
+}
+
+function startSaveInfo(){
+  let raw;
+  try { raw = localStorage.getItem('fortaleza_save'); } catch(e) { return null; }
+  if (!raw) return null;
+  try {
+    const st = JSON.parse(raw);
+    if (!st || typeof st.curr !== 'number' || !st.rooms || !st.rooms[st.curr]) return { broken: true };
+    const room = st.rooms[st.curr].name || ('sala ' + st.curr);
+    const visited = Array.isArray(st.visited) ? st.visited.length : 0;
+    let when = '';
+    if (st.savedAt) {
+      const d = new Date(st.savedAt);
+      if (!isNaN(d.getTime())) {
+        when = d.toLocaleString('es-ES', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+      }
+    }
+    return { room, visited, when };
+  } catch(e) { return { broken: true }; }
+}
+
+function refreshStartScreen(){
+  const info = startSaveInfo();
+  const load = $('#start-load');
+  const loadMeta = $('#start-load-meta');
+  if (load && loadMeta) {
+    if (info && !info.broken) {
+      load.disabled = false;
+      const bits = [info.room];
+      if (info.when) bits.push('guardada el ' + info.when);
+      if (info.visited) bits.push(info.visited === 1 ? '1 sala' : info.visited + ' salas');
+      loadMeta.textContent = bits.join(' · ');
+    } else if (info && info.broken) {
+      load.disabled = true;
+      loadMeta.textContent = 'La partida guardada no se puede leer';
+    } else {
+      load.disabled = true;
+      loadMeta.textContent = 'No hay ninguna partida guardada';
+    }
+  }
+  const sound = $('#start-sound');
+  const soundMeta = $('#start-sound-meta');
+  if (soundMeta) soundMeta.textContent = SOUND_ENABLED ? 'Sonido activado' : 'Sonido desactivado';
+  if (sound) sound.setAttribute('aria-pressed', SOUND_ENABLED ? 'true' : 'false');
+}
+
+function showStartScreen(){
+  const el = $('#start-screen');
+  if (!el) return;
+  START_VISIBLE = true;
+  refreshStartScreen();
+  el.hidden = false;
+  const app = document.querySelector('.app');
+  if (app) {
+    app.inert = true;
+    app.setAttribute('aria-hidden','true');
+  }
+  startEyeLife();
+  requestAnimationFrame(() => {
+    const first = document.querySelector('#start-menu .start-option:not([disabled])');
+    if (first) first.focus();
+  });
+}
+
+function hideStartScreen(){
+  const el = $('#start-screen');
+  if (el) { el.hidden = true; el.inert = false; }
+  START_VISIBLE = false;
+  stopEyeLife();
+  const app = document.querySelector('.app');
+  if (app) {
+    try { app.inert = false; } catch(e) {}
+    app.removeAttribute('aria-hidden');
+  }
+}
+
+function focusGame(){
+  const input = $('#cmd-input');
+  if (input) setTimeout(() => input.focus(), 0);
+}
+
+function startNewGame(){
+  const screen = $('#start-screen');
+  if (screen) screen.inert = true;
+  showIntro({ closeLabel: 'Comenzar', onClose: () => {
+    if (screen) screen.inert = false;
+    newGame();
+  }});
+}
+
+function startLoadGame(){
+  const info = startSaveInfo();
+  if (!info || info.broken) { refreshStartScreen(); return; }
+  if (cmdLoad()) {
+    INTRO_DONE = true;
+    hideStartScreen();
+    focusGame();
+  } else {
+    refreshStartScreen();
+  }
+}
+
+function startReadIntro(){
+  const opener = document.getElementById('start-intro');
+  const screen = $('#start-screen');
+  if (screen) screen.inert = true;
+  showIntro({ closeLabel: 'Volver', onClose: () => {
+    if (screen) screen.inert = false;
+    if (START_VISIBLE && opener && document.contains(opener)) opener.focus();
+  }});
+}
+
+function startReadAdvice(){
+  const opener = document.getElementById('start-advice');
+  const screen = $('#start-screen');
+  if (screen) screen.inert = true;
+  showAdvice({ onClose: () => {
+    if (screen) screen.inert = false;
+    if (START_VISIBLE && opener && document.contains(opener)) opener.focus();
+  }});
+}
+
+function startToggleSound(){
+  setSoundEnabled(!SOUND_ENABLED);
+  refreshStartScreen();
+  const b = $('#start-sound');
+  if (b) b.focus();
+}
+
+function initStartScreen(){
+  const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+  on('start-new', startNewGame);
+  on('start-load', startLoadGame);
+  on('start-intro', startReadIntro);
+  on('start-advice', startReadAdvice);
+  on('start-sound', startToggleSound);
+  const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  EYE.reduced = !!(mq && mq.matches);
+  if (mq && mq.addEventListener) {
+    mq.addEventListener('change', () => {
+      EYE.reduced = mq.matches;
+      if (START_VISIBLE) {
+        if (EYE.reduced) stopEyeLife();
+        else startEyeLife();
+      }
+    });
+  }
+  window.addEventListener('pointermove', e => aimEye(e.clientX, e.clientY), { passive: true });
+  window.addEventListener('pointerdown', e => aimEye(e.clientX, e.clientY), { passive: true });
+  const menu = document.getElementById('start-menu');
+  if (menu) menu.addEventListener('keydown', e => {
+    if (!START_VISIBLE) return;
+    const items = [...menu.querySelectorAll('.start-option:not([disabled])')];
+    if (!items.length) return;
+    const at = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); items[(at + 1 + items.length) % items.length].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); items[(at - 1 + items.length) % items.length].focus(); }
+    else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+    else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════
    EVENTOS
    ═══════════════════════════════════════════════════════════════ */
 function newGame(){
+  hideStartScreen();
+  const first = !INTRO_DONE;
+  INTRO_DONE = true;
   initGame();
   clearLog();
   log('La Fortaleza — En las entrañas de la Bestia','room');
   log('Escriba "ayuda" o use los botones para empezar. ↑↓ para historial','hint');
   showRoom();
+  focusGame();
+  if (first) SFX.play('thunder');
 }
 
-$('#cmdbar').addEventListener('submit', e => {
-  e.preventDefault();
+function runCurrentLine(){
   if (ARMED) {
     if (ARMED.parts.length >= 1) return executeArmed();
     if (ARMED.verb === 'mirar') {
@@ -30687,6 +32430,11 @@ $('#cmdbar').addEventListener('submit', e => {
   if (!v) return;
   execute(v);
   setInput('');
+}
+
+$('#cmdbar').addEventListener('submit', e => {
+  e.preventDefault();
+  runCurrentLine();
 });
 
 $('#cmd-input').addEventListener('input', () => {
@@ -30704,21 +32452,51 @@ $('#room-viewport').addEventListener('click', e => {
 });
 
 document.addEventListener('keydown', e => {
+  if (READER) {
+    if (e.key === 'Escape') { e.preventDefault(); closeReader(); return; }
+  }
+  if (START_VISIBLE && !document.querySelector('.modal')) {
+    if (e.key === 'Escape') e.preventDefault();
+    return;
+  }
+  if (e.key === 'Escape') {
+    const mt = document.getElementById('modal-track');
+    if (mt) { mt.remove(); e.preventDefault(); return; }
+  }
+  if (document.querySelector('.modal')) return;
+  if (e.key === 'F1') { e.preventDefault(); recallLast(); return; }
+  if (e.key === 'F2') { e.preventDefault(); cmdSave(); return; }
+  if (e.key === 'F9') { e.preventDefault(); runCurrentLine(); return; }
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'l' || e.key === 'L')) {
+    e.preventDefault(); cmdCls(); return;
+  }
   if (e.key === 'Escape' && ARMED) {
     ARMED = null; updateChipStates(); setInput('');
     e.preventDefault();
   }
 });
 
+$('#btn-sound').addEventListener('click', () => cmdSound(''));
+$('#btn-track').addEventListener('click', cmdExec);
+$('#track-hud-step').addEventListener('click', trackHudStep);
+$('#track-hud-run').addEventListener('click', trackHudAuto);
+$('#track-hud-stop').addEventListener('click', trackHudStop);
 $('#btn-help').addEventListener('click', showHelp);
+$('#btn-advice').addEventListener('click', showAdvice);
 $('#btn-map').addEventListener('click', showMapWarning);
 $('#btn-save').addEventListener('click', cmdSave);
 $('#btn-load').addEventListener('click', showConfirmLoad);
+$('#btn-export').addEventListener('click', cmdExport);
 $('#btn-new').addEventListener('click', () => {
   if (confirm('¿Reiniciar partida? Se perderá el progreso.')) newGame();
 });
 
 $('#cmd-input').addEventListener('keydown', e => {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    autocomplete(e.shiftKey ? -1 : 1);
+    return;
+  }
   if (e.key === 'ArrowUp') {
     e.preventDefault();
     if (!history.length) return;
@@ -30737,8 +32515,11 @@ $('#cmd-input').addEventListener('keydown', e => {
 /* ═══════════════════════════════════════════════════════════════
    ARRANQUE
    ═══════════════════════════════════════════════════════════════ */
+updateSoundButton();
+initSpriteSymbols();
 initGame();
-showIntro();
+initStartScreen();
+showStartScreen();
 </script>
 
 <!-- Vercount: Script de seguimiento -->

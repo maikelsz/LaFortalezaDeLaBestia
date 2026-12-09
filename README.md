@@ -21,6 +21,7 @@ Todo el juego —datos, lógica, estilos y gráficos SVG— vive en **un único 
 - **50 habitaciones** y **~90 objetos** fielmente reconstruidos del original en Pascal.
 - **Parser en español** con sinónimos (`ir`/`atravesar`/`cruzar`, `coger`/`tomar`, `matar`/`asesinar`, etc.).
 - **Sistema de comandos armados**: los botones de acción (`mirar`, `ir`, `coger`…) están bajo la descripción de la sala; pulsa uno, haz clic en los objetos, y el comando se compone y ejecuta solo.
+- **Indicador de armado**: al elegir un verbo se iluminan los objetos compatibles y el primero elegido conserva un anillo dorado hasta completar o cancelar el comando.
 - **Puertas con estado compartido**: si abres una puerta y cruzas, en la habitación de enfrente ya aparece abierta.
 - **Sprites SVG detallados** para objetos clave (roble, maza, pastel, pared, órganos, túnel, pozo, Atenea, Hermes, balanza).
 - **Sombras de contacto** difusas bajo los objetos apoyados en el suelo (incluidos los que deja el jugador), escaladas con cada sprite.
@@ -29,7 +30,13 @@ Todo el juego —datos, lógica, estilos y gráficos SVG— vive en **un único 
 - **Mapa opcional** con advertencia previa (el juego original recomendaba dibujarlo a mano).
 - **Inventario**: un objeto por fila, icono SVG a doble tamaño, tooltip al pasar el ratón, descripción al hacer clic y barra de peso.
 - **Objetos dejados en el suelo**: apoyan sobre la línea del suelo de cada sala, proyectan sombra de contacto y no se solapan con otros objetos.
-- **Modales en el tono del juego** para introducción, ayuda, mapa, cargar y terminar.
+- **Pantalla inicial** anterior a la introducción: menú de nueva partida, carga, introducción, consejos y sonido sobre un fondo SVG alegórico de la Bestia y la Fortaleza, con ojo que sigue al puntero y parpadea.
+- **Modales en el tono del juego** para la introducción completa (`INSTR1.PAS`) y los 228 consejos (`ADVIC.PAS`) en un lector con scroll, además de ayuda, mapa, cargar y terminar.
+- **Autocompletado con Tab** de verbos, objetos de la sala y pertenencias, con ciclo `Tab`/`Shift+Tab` y nombres compuestos.
+- **Atajos de teclado**: `F1` recupera el último comando, `F2` salva, `F9` ejecuta la línea actual y `Ctrl+L` limpia el registro.
+- **Exportación de partida** como `.json` descargable, además del guardado en `localStorage`.
+- **Sonido con Web Audio**: réplica de `SOUNDS.PAS` (paso, golpe, derrota, victoria, láser, Troll, guardián y trueno), con botón 🔊 y preferencia persistida.
+- **Rastros `.trk`**: editor con carga de archivos UTF-8/CP850, guardado, historial filtrado, paso a paso y ejecución automática con HUD.
 - **Historial de comandos** navegable con las flechas ↑ ↓.
 - **Indicador de progreso** en la barra de estado (X % explorado).
 - **Contador de visitas** (visitas/visitantes).
@@ -58,9 +65,12 @@ El juego acepta comandos de texto, pero también puedes usar los botones bajo la
 | `pesar` | — | `pesar maza` |
 | `inventario` | — | `inventario` |
 | `porciento` | — | `porciento` |
-| `salvar` / `cargar` | — | `salvar` |
+| `salvar` / `cargar` | — | `salvar` · `exportar` (descarga `.json`) |
+| `ejecutar` | — | `ejecutar` (abre el editor de rastros `.trk`) |
+| `sonido` | — | `sonido` · `sonido on` · `sonido off` |
 | `terminar` | `abandonar` | `terminar` |
-| `ayuda` | — | `ayuda` |
+| `ayuda` | — | `ayuda` (resumen breve) |
+| `consejos` | — | `consejos` (lector de `ADVIC.PAS`) |
 
 **Preposiciones y artículos ignorados:** `el`, `la`, `por`, `al` (y tildes omitidas).
 
@@ -81,9 +91,23 @@ Los chips bajo la caja de entrada activan un *modo armado*:
 
 Puedes cancelar el modo armado con `Esc`, editando el input o pulsando el mismo chip.
 
+### Teclas y autocompletado
+
+| Tecla | Acción |
+|---|---|
+| `Tab` / `Shift+Tab` | Completa o cicla verbos, objetos de la sala y de la bolsa. |
+| `F1` | Recupera el último comando ejecutado. |
+| `F2` | Salva la partida en `localStorage`. |
+| `F9` | Ejecuta la línea actual. |
+| `Ctrl+L` | Limpia el registro. |
+| `↑` / `↓` | Historial de comandos. |
+| `Esc` | Cancela el comando armado o cierra el lector o el editor de rastros. |
+
+El botón ⬇ de la barra superior y el comando `exportar` descargan la partida como `.json`. En el editor de rastros, `Ctrl+Enter` ejecuta todo el rastro y `F8` inicia el modo paso a paso.
+
 ### Convenciones
 
-- **Fidelidad al original**: no se reescriben descripciones ni diálogos. Los mensajes nuevos solo van en modales o en contextos que el original no cubría.
+- **Fidelidad al original**: no se reescriben descripciones ni diálogos. Los mensajes nuevos solo van en modales o en contextos que el original no cubría. Única excepción: las tres fórmulas neutras de la introducción en `I_32` («una persona común», «su pareja», «a solas»), por indicación expresa.
 - **Español** en todos los textos visibles al jugador (la obra es en español).
 - **Un solo archivo**: `Fortaleza_I.html` contiene todo (CSS, JS, datos, SVG). Se mantiene así para portabilidad.
 - **Mínimas dependencias**: solo el script externo `vercount` (contador de visitas). No hay frameworks ni build.
@@ -129,11 +153,12 @@ Puedes cancelar el modo armado con `Esc`, editando el input o pulsando el mismo 
 - [x] Recorrido BFS con render por habitación en `ROOMRENDER/`: hechas 1, 2, 3, 4, 5, 6, 7 (cámara alta y baja), 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31–49 y 50 de 50 (50 cerradas); el Corazón de la Bestia (21) queda cerrado con la cámara ventricular y el corazón integrado, la cueva del Minotauro (29) con la gruta, el trono de rocas y el minotauro, y el Jardín falso (50) con su variante visual enferma sin cambiar planta ni puertas (I_28). Las flechas verdes ya están retiradas de todas las puertas. El BFS visual queda completo.
 - [x] **Fuente del Jardín (habitación 13):** animar el agua que cae del surtidor y añadir ondas concéntricas de impacto donde el agua golpea el pilón. **Hecho y verificado (2/12/2026):** caída animada, gotas, ondas en la taza alta, desbordamiento y ondas concéntricas en el pilón (`ROOMRENDER/13_jardin.png`).
 - [x] **Regla de puertas y nichos (`GUIA_DISENO.md` §2):** hoja que llena el marco, nicho a medida, sin superposiciones y sin flechas verdes superpuestas. Aplicada en las habitaciones rediseñadas (8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 28, 29, 30, 31–49 y 50); obligatoria en cada rediseño futuro.
-- [x] Iconos por objeto — 60 sprites SVG en `SPRITES` (exterior y sprites detallados desde I_3).
+- [x] Iconos por objeto — **75 sprites SVG** en `SPRITES`, migrados a un catálogo único de `<symbol>` reutilizables (`I_36`).
 - [x] Paleta de puertas gastada (azul polvoriento, verde salvia, rojo ladrillo, ocre, oro viejo…) con desgaste y canto claro, legible en salas oscuras; renders de las hab. 1, 4, 2, 27, 3, 6, 13 y 12 regenerados.
-- [ ] Migrar los sprites a `<symbol>` reutilizables.
-- [ ] Animación de transición entre habitaciones.
-- [ ] Indicador visual de armado en el objeto clicado.
+- [x] Migrar los sprites a `<symbol>` reutilizables (`I_36`).
+- [x] Animación de transición entre habitaciones (`I_34`).
+- [x] Indicador visual de armado en el objeto clicado (`I_34`).
+- [x] Pantalla inicial con menú, fondo alegórico y ojo interactivo (`I_35`).
 
 #### Cierre de la fase 2 (6/12/2026)
 
@@ -145,18 +170,62 @@ La fase de pulido visual queda cerrada con las **50 habitaciones** rediseñadas 
 - **`DOCwork/PLAYTHROUGH_I_30.md`** recoge la ruta de victoria de **139 pasos** y los escenarios límite.
 - **Verificación:** 139 pasos de victoria y 81 comprobaciones dirigidas (11 muertes, 7 bloqueos) sin fallos; 30 comprobaciones de cadenas sin fallos; barrido dinámico 577/0; render de 50 salas × 3 estados con 0 errores.
 
+#### Cierre del contenido original (8/12/2026)
+
+`Fortaleza_I_31.html` añade la introducción completa de `INSTR1.PAS` (41 líneas) y los 228 consejos de `ADVIC.PAS`, decodificados de CP850 y conservados literalmente. Un lector paginado de 22 líneas por página los muestra en 2 y 11 páginas, con botones Anterior/Siguiente, PgUp/PgDn, flechas, Inicio/Fin y Esc; la introducción se abre al arrancar y `consejos` o el botón 📖 abren los consejos sin reiniciar la partida. `ayuda` sigue siendo el resumen breve. La verificación nueva da **35/35** comprobaciones del lector y la regresión completa se repite sin fallos (139 pasos de victoria, 81/0 dirigidas, 30/0 cadenas, 577/0 dinámico y render 0 errores con los 9 avisos aceptados). Detalle en `DOCwork/CONTENIDO_ORIGINAL_I_31.md` y `CHANGELOG.md` §57.
+
+#### Ergonomía y lectura neutra (8/12/2026)
+
+`Fortaleza_I_32.html` añade la fase de ergonomía sobre `I_31`: autocompletado con `Tab`/`Shift+Tab` a partir de verbos, objetos visibles y pertenencias (con ciclado y nombres compuestos), atajos `F1` (recuperar el último comando), `F2` (salvar), `F9` (ejecutar la línea actual) y `Ctrl+L` (limpiar la pantalla), y exportación de la partida como `.json` con el botón ⬇ de la barra superior o el comando `exportar`. El guardado comparte un único `buildSaveData()` con `version` y `savedAt`, compatible con `cargar`.
+
+En el lector de Introducción y Consejos, el título queda más arriba, la paginación más abajo y el área de texto pasa a 620 px de alto (máx. 92 vh), para ambas pestañas. Se sustituyen tres referencias directas al jugador por fórmulas neutras: «una persona común, sumergida», «su pareja» y «ahora está a solas»; el resto de `INSTR1.PAS` y `ADVIC.PAS` se conserva literal.
+
+La verificación nueva `test_ergo32.js` da **57/57** comprobaciones; el lector **35/35** y la regresión completa se repite sin fallos (139 pasos de victoria, 81/0 dirigidas, 30/0 cadenas, 577/0 dinámico y render 0 errores con los 9 avisos aceptados). Detalle en `DOCwork/ERGONOMIA_I_32.md` y `CHANGELOG.md` §58.
+
+#### Sonido y rastros `.trk` (8/12/2026)
+
+`Fortaleza_I_33.html` parte de `I_32` y añade dos piezas sin cambiar salas, puertas, SVG, parser ni mecánicas. El **sonido** replica `SOUNDS.PAS` con Web Audio: `step`, `ouch`, `defeat`, `success`, `rap`, `miniRap`, `laserShoot` y `thunder` se sintetizan a partir de las frecuencias y duraciones del original y se enganchan al movimiento, los golpes, la muerte, la victoria, el Troll, el guardián, la rotura y el inicio de la primera partida. El botón 🔊 y el comando `sonido [on|off]` conmutan el motor `SFX`; la preferencia se guarda en `localStorage` (`fortaleza_sound`).
+
+El **editor de rastros** se abre con `ejecutar` o el botón 🎞. Reconoce el formato de texto plano de `TStrCollection.Load/Save`: una orden por línea, líneas en blanco ignoradas y comentarios Pascal `{ ... }`. Carga archivos UTF-8 y CP850 (para los `.trk` del DOS), guarda en UTF-8/CRLF como `fortaleza_AAAAMMDD_HHMMSS.trk`, vuelca el historial filtrando comandos de consulta y permite ejecutar paso a paso o en automático con un HUD flotante (Siguiente/Auto/Detener). Un comando manual, un modal abierto o la muerte detienen la reproducción; durante el rastro no se contamina el historial.
+
+La verificación nueva da **59/59** comprobaciones de sonido y **68/68** de rastros; la regresión completa se repite sin fallos (139 pasos de victoria, 81/0 dirigidas, 30/0 cadenas, 577/0 dinámico y render 0 errores con los 9 avisos aceptados). Detalle en `DOCwork/SONIDOS_Y_RASTROS_I_33.md` y `CHANGELOG.md` §59.
+
+#### Indicador de armado y transición de sala (8/12/2026)
+
+`Fortaleza_I_34.html` parte de `I_33` y pule la interacción visual sin cambiar salas, puertas, SVG, parser, sonido ni rastros. Al armar un verbo, los objetos compatibles se iluminan con un halo ámbar y una pulsación suave; al elegir la primera parte, el objeto queda rodeado por un anillo discontinuo dorado y, si el verbo pide una segunda parte (`abrir`, `matar`, `romper`, `dar`), el inventario pasa a ser el objetivo resaltado. La compatibilidad se ciñe al verbo: `ir` puertas, `coger` cosas, `dejar` pertenencias, `abrir` puertas, `romper` ocultos, `matar`/`interrogar` NPC y `dar` regalos. El indicador se recalcula al cambiar de verbo, al elegir objeto, al redibujar la sala, al abrir el inventario, con `Esc` y al hacer clic en el fondo; no altera el comando ni el parser.
+
+La transición entre habitaciones mantiene el fundido de la escena, ahora con 0,45 s y una curva suave, y añade un rótulo centrado con el nombre de la sala que aparece y se desvanece en 1,5 s. El rótulo sale **solo la primera vez que se visita una habitación**; volver a una sala ya conocida no lo repite. Tampoco se muestra al recoger, dejar o redibujar la escena, respeta `prefers-reduced-motion` (sin animación y sin rótulo) y se adapta a pantallas estrechas.
+
+La verificación nueva `test_visual34.js` da **58/58** comprobaciones; la regresión completa se repite sin fallos (139 pasos de victoria, 81/0 dirigidas, 30/0 cadenas, 577/0 dinámico y render 0 errores con los 9 avisos aceptados). Detalle en `DOCwork/PULIDO_VISUAL_I_34.md` y `CHANGELOG.md` §60.
+
+#### Pantalla inicial y lectura continua (8/12/2026)
+
+`Fortaleza_I_35.html` parte de `I_34` y añade una pantalla inicial anterior a la introducción, con un menú de cinco opciones (nueva partida, cargar partida, introducción, consejos y sonido) sobre un fondo SVG original y autocontenido: ojo de la Bestia, anillos esotéricos, constelaciones, torres de la Fortaleza con ventanas y estandartes, brasas y grano. No hay guardianes encapuchados ni figuras humanas. La pupila sigue al puntero con suavizado, deriva lentamente tras 2,6 s de reposo y parpadea cada 3,25–9,25 s (un 25 % más de intervalo), con un 20 % de doble parpadeo; todo se detiene con `prefers-reduced-motion`.
+
+El menú se navega con ↑/↓, Inicio/Fin y Enter, bloquea la interfaz del juego con `inert` y muestra sala, fecha y salas visitadas del guardado; si no hay guardado, «Cargar partida» queda deshabilitado. Nueva partida abre la introducción sobre el menú y comienza al cerrarla; cargar restaura directamente y omite la introducción. Introducción y Consejos abandonan la paginación: muestran todo el texto en un panel con scroll (`min(64vh, 640px)`), con Esc para cerrar y retorno de foco. El rótulo de sala al entrar por primera vez pasa a 3 s (el doble) y se retira el texto de versión del pie del menú.
+
+La barra superior se adapta a 620 px (oculta ubicación y visitas, herramientas con scroll horizontal), de modo que el viewport real de 390 px ya no desborda. La verificación nueva `test_start35.js` da **61/61** comprobaciones; la regresión completa se repite sin fallos (139 pasos de victoria, 81/0 dirigidas, 30/0 cadenas, 577/0 dinámico y render 0 errores con los 9 avisos aceptados), además de sonido 59/0, rastros 68/0 y ergonomía 57/0. Detalle en `DOCwork/PANTALLA_INICIAL_I_35.md` y `CHANGELOG.md` §61.
+
+#### Catálogo de sprites con `<symbol>` (9/12/2026)
+
+`Fortaleza_I_36.html` parte de `I_35` y migra los 75 sprites a un catálogo único de `<symbol>` reutilizables: `initSpriteSymbols()` construye `#sprite-defs` antes del arranque, cada sprite se define una sola vez como `sp-<clave>` y las instancias de las habitaciones usan `<use>`. `SPRITE_RAW_BY_FN` conserva el markup original para que `spriteBBox()` y los iconos inline del inventario sigan midiendo y dibujando igual; las puertas y el parser no cambian.
+
+Los 110 SMIL de 29 sprites quedan una sola vez en el catálogo y mantienen el bucle indefinido de `I_35`. En las 50 salas se reducen 3.186 nodos (−3,9 %) y 326.184 caracteres de markup (−3,9 %), con un máximo de 369 nodos menos en la sala 28; el archivo crece 2.227 bytes por el código del catálogo. La ganancia es modesta porque los fondos dominan el DOM, pero la definición canónica evita IDs y animaciones duplicadas y prepara la base para futuros sprites.
+
+La comparación directa de los 75 sprites inline frente a `<use>` a dos tiempos dio 75/75 equivalentes (solo antialiasing) y las animaciones se mueven igual. La verificación nueva `test_symbols36.js` da **28/28**; la regresión completa se repite sin fallos (139 pasos de victoria, 81/0 dirigidas, 30/0 cadenas, 577/0 dinámico y render 50×3 con 0 errores y los 9 avisos aceptados), además de sonido 59/0, rastros 68/0 y ergonomía 57/0. Detalle en `DOCwork/SPRITES_SIMBOLOS_I_36.md` y `CHANGELOG.md` §62.
+
 ### Fase 3 — Contenido completo (prioridad media)
 
-- [ ] Modal "Consejos" con el texto íntegro de `ADVIC.PAS`.
-- [ ] Modal "Introducción" con el texto íntegro de `INSTR1.PAS` (paginado).
-- [ ] Sonidos con Web Audio API (réplica de `Sounds.pas`), conmutables.
+- [x] Modal "Consejos" con el texto íntegro de `ADVIC.PAS` — lector con scroll, comando `consejos` y botón 📖 (`I_31`; scroll desde `I_35`).
+- [x] Modal "Introducción" con el texto íntegro de `INSTR1.PAS` — lector con scroll, abierto desde el menú o por Nueva partida (`I_31`; menú y scroll desde `I_35`).
+- [x] Sonidos con Web Audio API (réplica de `Sounds.pas`), conmutables (`I_33`).
 
 ### Fase 4 — Ergonomía (prioridad media)
 
-- [ ] Autocompletado en el input (`Tab`).
-- [ ] `Ctrl+L` (cls), `F1` (repetir último), `F2` (salvar), `F9` (ejecutar).
-- [ ] Exportación de partida como `.json` descargable.
-- [ ] Editor de rastro (`.trk`): cargar y ejecutar paso a paso.
+- [x] Autocompletado en el input (`Tab`), con objetos de la sala y de la bolsa (`I_32`).
+- [x] `Ctrl+L` (cls), `F1` (repetir último), `F2` (salvar), `F9` (ejecutar) (`I_32`).
+- [x] Exportación de partida como `.json` descargable, por botón y comando `exportar` (`I_32`).
+- [x] Editor de rastro (`.trk`): cargar y ejecutar paso a paso (`I_33`).
 
 ### Fase 5 — Refinamiento (prioridad baja)
 
@@ -170,17 +239,24 @@ La fase de pulido visual queda cerrada con las **50 habitaciones** rediseñadas 
 ## 📜 Créditos
 
 **Obra original:**
-- Diseño y programación: **Miguel Enrique Cepero**
+- Diseño y programación: **Miguel Enrique Cepero** ([[]])
 - Instituto de Informática, Universidad Central de Las Villas.
 - Editado por Merchise Software.
 
 **Reconstrucción web:**
-MaikelSZ
 - HTML + CSS + JavaScript + SVG.
 - Un solo archivo (dependencia mínima: script `vercount` para contador de visitas).
 - Fiel al guion y a las mecánicas del original en Pascal.
 
 La Fortaleza es un producto de Merchise Software. Esta reconstrucción se ofrece como homenaje, con el máximo respeto por la obra y su autor.
+
+---
+
+## 📄 Licencia
+
+*(Pendiente de definir. Mientras tanto, la obra original permanece bajo los derechos de su autor y Merchise Software; esta reconstrucción web se distribuye con fines educativos y de preservación.)*
+
+Si vas a redistribuir o modificar el proyecto, ponte en contacto con el autor original o con la comunidad que mantiene esta reconstrucción.
 
 ---
 
@@ -190,13 +266,16 @@ La Fortaleza es un producto de Merchise Software. Esta reconstrucción se ofrece
 Portabilidad total: se abre desde el disco sin servidor ni build. La experiencia de "clic y jugar" era parte del espíritu del original (que también era un único `.EXE`).
 
 **¿Puedo cargar mi partida en otro dispositivo?**
-Sí, si exportas el `localStorage` manualmente o (en el futuro) cuando se implemente la exportación `.json` (Fase 4).
+Puedes descargar la partida con el botón ⬇ o el comando `exportar` (`.json`). Para cargarla en otro dispositivo, importa ese JSON en `localStorage` bajo la clave `fortaleza_save`; la carga integrada sigue usando `localStorage`.
 
 **¿Por qué el Troll hay que matarlo aunque le des el Polvo?**
 Es una rareza del original que la versión web reproduce fielmente. Decisión tomada: se mantiene la fidelidad (ver `DOCwork/REPORTE CONTINUACION.md` §3.5).
 
 **¿Por qué el porcentaje de progreso no llega a 100% como en otros juegos?**
 En el original hay un bug (`Visits / 32` con `NRooms = 33`). La versión web usa `/50` (todas las habitaciones cuentan). Decisión tomada: mantener `/50` (ver `DOCwork/REPORTE CONTINUACION.md` §3.4).
+
+**¿Dónde consigo el código Pascal original?**
+El fuente está disponible en archivos como `FORT1.PAS`, `CASTLES.PAS`, `ADVIC.PAS`, `INSTR1.PAS`, etc., conservados por la comunidad de preservación de software en español. El reporte del guion hace referencia continua a ellos.
 
 ---
 
