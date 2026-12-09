@@ -14,6 +14,8 @@ O en este vinculo: <https://maikelsz.github.io/LaFortalezaDeLaBestia/Fortaleza_I
 
 Todo el juego —datos, lógica, estilos y gráficos SVG— vive en **un único archivo HTML**.
 
+**Atención! Esto es un proyecto en desarrollo**
+
 ---
 
 ## ✨ Características
