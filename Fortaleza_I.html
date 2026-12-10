@@ -1,9 +1,17 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-view="mixed">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La Fortaleza — En las entrañas de la Bestia</title>
+<script>
+(function () {
+  try {
+    var v = localStorage.getItem('fortaleza_view');
+    if (v === 'text' || v === 'graphic' || v === 'mixed') document.documentElement.dataset.view = v;
+  } catch(e) {}
+})();
+</script>
 <style>
 :root{--bg:#08080f;--panel:#12121f;--panel-hi:#1a1a2e;--border:#2a2a3f;--border-hi:#3f3f5a;--text:#e0e0e8;--dim:#8888a0;--mute:#555570;--amber:#d4a24e;--amber-hi:#f0c46a;--green:#4ade80;--red:#f87171;--blue:#60a5fa;--purple:#c084fc;--font:"Iowan Old Style",Georgia,"Times New Roman",serif;--mono:Consolas,"Courier New",monospace;--ui:system-ui,-apple-system,sans-serif;--r:6px;--g:10px}
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -329,6 +337,103 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
 
 @media(max-width:1000px){.board{grid-template-columns:minmax(0,3fr) minmax(0,1fr);grid-template-rows:45% 1fr}.panel--room{grid-column:1/-1;grid-row:1}.panel--log{grid-column:1;grid-row:2}.panel--side{grid-column:2;grid-row:2}}
 @media(max-width:700px){.board{grid-template-columns:minmax(0,3fr) minmax(0,1fr);grid-template-rows:minmax(320px,54%) 1fr;padding:0;gap:0}.panel{border-radius:0;border-left:none;border-right:none}.panel--room{grid-column:1/-1;grid-row:1}.panel--log{grid-column:1;grid-row:2}.panel--side{grid-column:2;grid-row:2}.room-desc{min-height:96px;max-height:130px;font-size:12.5px;padding:10px 12px}.inventory{padding:6px;gap:5px;grid-template-columns:1fr}.inv-item{padding:3px;height:92px}.inv-item__icon{width:84px;height:84px}}
+/* ══════════════════════════════════════════════════════════════
+   MODOS DE PRESENTACIÓN (I_41)
+   ══════════════════════════════════════════════════════════════ */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.view-only-graphic{display:none}
+html[data-view="graphic"] .view-only-graphic{display:inline-block}
+#btn-logdock{position:relative}
+.btn-icon__badge{position:absolute;top:1px;right:1px;min-width:14px;height:14px;padding:0 4px;border-radius:7px;background:var(--amber);color:#1a1200;font:600 9px/14px var(--ui);text-align:center;pointer-events:none}
+.btn-icon__badge[hidden]{display:none}
+#status-weight{display:none}
+html[data-view="text"] #status-weight{display:inline}
+
+/* Selector de modo */
+.view-dialog .modal__inner{max-width:640px}
+.view-options{display:grid;gap:8px;margin:0}
+.view-option{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border:1px solid var(--border);border-radius:6px;background:rgba(8,8,15,.35);cursor:pointer;transition:border-color .15s,background .15s}
+.view-option:hover{border-color:var(--border-hi);background:rgba(255,255,255,.025)}
+.view-option.is-selected{border-color:var(--amber);background:rgba(212,162,78,.08)}
+.view-option:focus-within{outline:1px solid rgba(240,196,106,.55);outline-offset:1px}
+.view-option input{margin:3px 0 0;accent-color:var(--amber);cursor:pointer}
+.view-option__body{display:grid;gap:2px;min-width:0}
+.view-option__label{font-family:var(--font);font-size:16px;line-height:1.25;color:var(--text)}
+.view-option__text{font-size:12px;line-height:1.45;color:var(--dim)}
+@media(max-width:520px){.view-option{padding:10px 11px;grid-template-columns:18px minmax(0,1fr);gap:8px}.view-option__label{font-size:15px}.view-option__text{font-size:11.5px}}
+
+/* Modo texto */
+html[data-view="text"] .board{grid-template-columns:minmax(0,1fr);padding:10px 16px}
+html[data-view="text"] .panel--room,
+html[data-view="text"] .panel--side{display:none}
+html[data-view="text"] .panel--log{width:100%;max-width:920px;margin:0 auto;border:none;background:transparent}
+html[data-view="text"] .log{padding:18px 26px;font-size:15px;line-height:1.7}
+html[data-view="text"] .cmdbar{background:rgba(18,18,31,.55)}
+html[data-view="text"] .log__msg--cmd{font-size:12.5px}
+
+/* Modo gráfico */
+html[data-view="graphic"] .board{grid-template-columns:minmax(0,1fr) 190px;grid-template-rows:minmax(0,1fr) auto;padding:10px;gap:10px}
+html[data-view="graphic"] .panel--room{grid-column:1;grid-row:1;position:relative;padding-bottom:0;border-radius:var(--r)}
+html[data-view="graphic"] .quick{position:static;z-index:auto;padding:6px 10px;border:0;border-top:1px solid var(--border);border-radius:0;background:rgba(8,8,15,.45);backdrop-filter:none;flex-wrap:nowrap;overflow-x:auto}
+html[data-view="graphic"] .chip{padding:3px 8px;font-size:11px}
+html[data-view="graphic"] .room-desc{position:static;left:auto;right:auto;bottom:auto;z-index:auto;min-height:0;max-height:92px;padding:8px 12px;border:0;border-top:1px solid var(--border);border-radius:0;background:rgba(8,8,15,.35);backdrop-filter:none;font-size:12.5px;line-height:1.45}
+html[data-view="graphic"] .panel--log{position:static;grid-column:1;grid-row:2;z-index:auto;height:auto;border:1px solid var(--border);border-radius:var(--r);background:linear-gradient(180deg,rgba(10,10,18,.78),rgba(8,8,15,.97));backdrop-filter:blur(6px);transition:none}
+html[data-view="graphic"] .panel--log .log,
+html[data-view="graphic"] .panel--log .log-dock__head{display:none!important}
+html[data-view="graphic"] .panel--log .cmdbar{padding:6px 14px;border-top:1px solid var(--border);background:rgba(12,12,20,.72);margin-top:auto}
+html[data-view="graphic"] #btn-logdock{display:none}
+html[data-view="graphic"] #inventory-panel{grid-column:2;grid-row:1/3;position:static;z-index:auto;width:auto;border-radius:var(--r);box-shadow:none;transform:none;visibility:visible;transition:none}
+html[data-view="graphic"] #btn-bag,
+html[data-view="graphic"] #bag-close{display:none}
+.panel__head--side{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.side-close{flex:0 0 auto;padding:4px 7px;font-size:13px;transition:color .15s,border-color .15s,background .15s}
+
+/* Consola de registro */
+.log-dock__head{display:none;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px;border-bottom:1px solid var(--border);font-family:var(--ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.log-dock__close{flex:0 0 auto;padding:3px 7px;font-size:12px}
+.view-ticker{display:none;align-items:flex-start;gap:8px;padding:5px 16px 3px;min-height:30px;max-height:38px;overflow:hidden;font-family:var(--font);font-size:12px;line-height:1.35;color:var(--dim)}
+html[data-view="graphic"] .view-ticker{display:flex}
+html[data-view="graphic"] .view-ticker__more{display:none}
+.view-ticker[hidden]{display:none!important}
+.view-ticker__text{flex:1;min-width:0;white-space:pre-wrap;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.view-ticker--room .view-ticker__text{color:var(--text);font-weight:600}
+.view-ticker--success .view-ticker__text{color:var(--green)}
+.view-ticker--error .view-ticker__text{color:var(--red)}
+.view-ticker--dialog .view-ticker__text{color:var(--purple)}
+.view-ticker--hint .view-ticker__text{color:var(--blue);font-style:italic}
+.view-ticker__more{flex:0 0 auto;appearance:none;border:1px solid var(--border-hi);background:transparent;color:var(--amber);border-radius:4px;padding:2px 6px;font-family:var(--ui);font-size:10px;cursor:pointer}
+.view-ticker__more:hover,.view-ticker__more:focus-visible{border-color:var(--amber);color:var(--amber-hi);outline:none}
+.view-ticker__more[hidden]{display:none}
+
+@media(max-width:1000px){
+  html[data-view="text"] .board{padding:8px 12px}
+  html[data-view="text"] .log{padding:16px 18px}
+  html[data-view="graphic"] .board{padding:8px;gap:8px;grid-template-columns:minmax(0,1fr) 168px}
+}
+@media(max-width:700px){
+  html[data-view="text"] .board{padding:0 10px}
+  html[data-view="text"] .log{padding:14px 12px;font-size:14px;line-height:1.62}
+  html[data-view="graphic"] .board{padding:0;gap:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto}
+  html[data-view="graphic"] .panel--room{grid-column:1;grid-row:1;border-radius:0}
+  html[data-view="graphic"] .quick{padding:5px 6px}
+  html[data-view="graphic"] .room-desc{max-height:104px;font-size:12px;padding:7px 10px}
+  html[data-view="graphic"] #inventory-panel{grid-column:1;grid-row:2;border-left:none;border-right:none;border-radius:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  html[data-view="graphic"] #inventory-panel .panel__head--side{padding:3px 8px}
+  html[data-view="graphic"] #inventory-panel .panel__title{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  html[data-view="graphic"] .inventory{display:flex;flex-direction:row;flex:0 0 auto;overflow-x:auto;overflow-y:hidden;padding:4px 6px;gap:5px}
+  html[data-view="graphic"] .inv-item{flex:0 0 auto;width:62px;height:62px;padding:2px}
+  html[data-view="graphic"] .inv-item__icon{width:56px;height:56px}
+  html[data-view="graphic"] .weightbar{display:flex;align-items:center;gap:8px;padding:3px 8px 4px}
+  html[data-view="graphic"] .weightbar__track{flex:1}
+  html[data-view="graphic"] .weightbar__label{margin:0;flex:0 0 auto}
+  html[data-view="graphic"] .weightbar__comment{display:none}
+  html[data-view="graphic"] .panel--log{grid-column:1;grid-row:3;border-left:none;border-right:none;border-bottom:none;border-radius:0}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-view="graphic"] .panel--log,
+  html[data-view="graphic"] #inventory-panel,
+  .view-option{transition:none}
+}
 </style>
 </head>
 <body>
@@ -338,6 +443,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
     <div class="topbar__location" id="location-name">el exterior de la fortaleza</div>
     <div class="topbar__tools">
       <button class="btn-icon" id="btn-guide" title="Guía asistida (opcional)" aria-label="Abrir la guía asistida" aria-controls="guide-panel" aria-expanded="false">🧭</button>
+      <button class="btn-icon" id="btn-view" type="button" title="Modo de presentación (Mixto)" aria-label="Modo de presentación: Mixto. Abrir selector" aria-haspopup="dialog">▦</button>
+      <button class="btn-icon view-only-graphic" id="btn-logdock" type="button" title="Registro" aria-label="Registro" aria-controls="log-panel" aria-expanded="false">▤<span class="btn-icon__badge" id="log-badge" hidden></span></button>
+      <button class="btn-icon view-only-graphic" id="btn-bag" type="button" title="Pertenencias" aria-label="Pertenencias" aria-controls="inventory-panel" aria-expanded="false">🎒</button>
       <button class="btn-icon" id="btn-sound" title="Sonido (activado)" aria-pressed="true">🔊</button>
       <button class="btn-icon" id="btn-track" title="Rastro (.trk)">🎞</button>
       <button class="btn-icon" id="btn-map"  title="Mapa (advertencia)">🗺</button>
@@ -369,16 +477,27 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
         <button class="chip" data-verb="ayuda">ayuda</button>
       </div>
     </section>
-    <section class="panel panel--log">
-      <div class="log" id="log" role="log" aria-live="polite"></div>
+    <section class="panel panel--log" id="log-panel">
+      <div class="log-dock__head" id="log-dock-head">
+        <span>Registro</span>
+        <button class="btn-icon log-dock__close" id="log-dock-close" type="button" aria-label="Cerrar el registro" title="Cerrar el registro">✕</button>
+      </div>
+      <div class="log" id="log" role="log" aria-live="off" tabindex="-1"></div>
+      <div class="view-ticker" id="view-ticker" hidden>
+        <span class="view-ticker__text" id="view-ticker-text" aria-hidden="true"></span>
+        <button class="view-ticker__more" id="view-ticker-more" type="button" hidden>Ver completo</button>
+      </div>
       <form class="cmdbar" id="cmdbar">
         <span class="cmdbar__prompt">&gt;</span>
         <input class="cmdbar__input" id="cmd-input" type="text" autocomplete="off" spellcheck="false" autofocus aria-label="Comando">
         <button class="cmdbar__send" type="submit" title="Ejecutar">↵</button>
       </form>
     </section>
-    <aside class="panel panel--side">
-      <header class="panel__head"><h2 class="panel__title">Pertenencias</h2></header>
+    <aside class="panel panel--side" id="inventory-panel">
+      <header class="panel__head panel__head--side">
+        <h2 class="panel__title">Pertenencias</h2>
+        <button class="btn-icon side-close view-only-graphic" id="bag-close" type="button" aria-label="Cerrar pertenencias" title="Cerrar pertenencias">✕</button>
+      </header>
       <ul class="inventory" id="inventory"></ul>
       <div class="weightbar">
         <div class="weightbar__track"><div class="weightbar__fill" id="weight-fill"></div></div>
@@ -390,7 +509,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
 
   <footer class="statusbar">
     <span id="status-mode">Normal</span>
-    <span id="status-progress">0 % explorado</span>     
+    <span id="status-progress">0 % explorado</span>
+    <span id="status-weight"></span>
     <span class="statusbar__hint"></span>
     <div id="visit-counter-container">
       Visitas: <span id="vercount_value_site_pv">Loading</span> · 
@@ -421,6 +541,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
     <p class="guide__sr" id="guide-live" aria-live="polite"></p>
   </aside>
 </div>
+
+<div id="view-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <div id="svg-tooltip" class="svg-tooltip"></div>
 
@@ -687,6 +809,10 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
       <button class="start-option" id="start-advice" type="button">
         <span class="start-option__label">Consejos</span>
         <span class="start-option__meta">Advertencias y supersticiones de la Fortaleza</span>
+      </button>
+      <button class="start-option" id="start-view" type="button">
+        <span class="start-option__label">Modo de presentación</span>
+        <span class="start-option__meta" id="start-view-meta">Mixto · escena, registro y pertenencias</span>
       </button>
       <button class="start-option" id="start-sound" type="button" aria-pressed="true">
         <span class="start-option__label">Sonido</span>
@@ -1219,6 +1345,305 @@ function initGame(){
   ARMED = null;
   LAST_ROOM = null;
   history = []; histIdx = -1;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MODOS DE PRESENTACIÓN (I_41)
+   ═══════════════════════════════════════════════════════════════ */
+const VIEW_KEY = 'fortaleza_view';
+const VIEW_MODES = ['mixed', 'text', 'graphic'];
+const VIEW_LABELS = { mixed:'Mixto', text:'Clásico', graphic:'Gráfico' };
+const VIEW_META = {
+  mixed:   'Mixto · escena, registro y pertenencias',
+  text:    'Clásico · solo texto',
+  graphic: 'Gráfico · escena y texto a demanda'
+};
+const VIEW_TEXTS = {
+  mixed:   'Escena, registro y pertenencias a la vista. El equilibrio actual.',
+  text:    'Solo texto, como una aventura conversacional.',
+  graphic: 'La escena manda; el texto aparece cuando lo pides.'
+};
+
+function readView(){
+  try {
+    const v = localStorage.getItem(VIEW_KEY);
+    return VIEW_MODES.includes(v) ? v : 'mixed';
+  } catch(e) { return 'mixed'; }
+}
+let VIEW = readView();
+let VIEW_PENDING = [];
+let VIEW_QUEUED = false;
+let VIEW_UNREAD = 0;
+let VIEW_LAST = '';
+let VIEW_LAST_CLASS = '';
+let VIEW_LAST_TRUNCATED = false;
+
+function isLogDockOpen(){
+  const panel = document.getElementById('log-panel');
+  return !!(panel && panel.classList.contains('is-expanded'));
+}
+function isBagOpen(){
+  if (VIEW === 'graphic') return true;
+  const panel = document.getElementById('inventory-panel');
+  return !!(panel && panel.classList.contains('is-open'));
+}
+function viewAnnounce(msg){
+  const live = document.getElementById('view-live');
+  if (live) live.textContent = msg || '';
+}
+function renderTicker(){
+  const ticker = document.getElementById('view-ticker');
+  if (!ticker) return;
+  if (VIEW !== 'graphic' || !VIEW_LAST) { ticker.hidden = true; return; }
+  ticker.hidden = false;
+  ticker.className = 'view-ticker' + (VIEW_LAST_CLASS ? ' view-ticker--' + VIEW_LAST_CLASS : '');
+  const text = document.getElementById('view-ticker-text');
+  if (text) text.textContent = VIEW_LAST;
+  const more = document.getElementById('view-ticker-more');
+  if (more) more.hidden = !VIEW_LAST_TRUNCATED;
+}
+function updateLogBadge(){
+  const badge = document.getElementById('log-badge');
+  const btn = document.getElementById('btn-logdock');
+  if (badge) { badge.hidden = true; badge.textContent = ''; }
+  if (btn) btn.setAttribute('aria-label', 'Registro');
+}
+function updateViewControls(){
+  const label = VIEW_LABELS[VIEW] || 'Mixto';
+  const btn = document.getElementById('btn-view');
+  if (btn) {
+    btn.title = 'Modo de presentación (' + label + ')';
+    btn.setAttribute('aria-label', 'Modo de presentación: ' + label + '. Abrir selector');
+  }
+  const meta = document.getElementById('start-view-meta');
+  if (meta) meta.textContent = VIEW_META[VIEW] || VIEW_META.mixed;
+  const logBtn = document.getElementById('btn-logdock');
+  if (logBtn) logBtn.setAttribute('aria-expanded', String(isLogDockOpen()));
+  const bagBtn = document.getElementById('btn-bag');
+  if (bagBtn) bagBtn.setAttribute('aria-expanded', String(isBagOpen()));
+  updateLogBadge();
+}
+function applyViewState(){
+  document.documentElement.dataset.view = VIEW;
+  const logPanel = document.getElementById('log-panel');
+  if (logPanel && VIEW !== 'graphic') logPanel.classList.remove('is-expanded');
+  const bag = document.getElementById('inventory-panel');
+  if (bag) {
+    bag.classList.remove('is-open');
+    bag.inert = false;
+    bag.removeAttribute('aria-hidden');
+  }
+  const log = document.getElementById('log');
+  if (log) log.setAttribute('aria-live', VIEW === 'graphic' ? 'off' : 'polite');
+  updateViewControls();
+  renderTicker();
+}
+function viewReset(){
+  VIEW_PENDING = [];
+  VIEW_QUEUED = false;
+  VIEW_UNREAD = 0;
+  VIEW_LAST = '';
+  VIEW_LAST_CLASS = '';
+  VIEW_LAST_TRUNCATED = false;
+  const ticker = document.getElementById('view-ticker');
+  if (ticker) { ticker.hidden = true; ticker.className = 'view-ticker'; }
+  const text = document.getElementById('view-ticker-text');
+  if (text) text.textContent = '';
+  const more = document.getElementById('view-ticker-more');
+  if (more) more.hidden = true;
+  updateLogBadge();
+}
+function viewNotify(msg, cls){
+  if (cls === 'cmd' && VIEW_PENDING.length) viewFlush();
+  VIEW_PENDING.push({ msg: String(msg == null ? '' : msg), cls: cls || '' });
+  if (!VIEW_QUEUED) {
+    VIEW_QUEUED = true;
+    if (typeof queueMicrotask === 'function') queueMicrotask(viewFlush);
+    else Promise.resolve().then(viewFlush);
+  }
+}
+function viewFlush(){
+  VIEW_QUEUED = false;
+  if (!VIEW_PENDING.length) return;
+  const items = VIEW_PENDING.splice(0);
+  const lines = [];
+  for (const item of items) {
+    const msg = item.msg;
+    if (msg.trim()) lines.push(msg);
+  }
+  const fullText = lines.join('\n');
+  if (!fullText) return;
+  let text = '';
+  let truncated = false;
+  for (const line of lines) {
+    if (text.length + line.length + 1 > 300) { truncated = true; break; }
+    text += (text ? '\n' : '') + line;
+  }
+  if (truncated) text = text.slice(0, 297).replace(/\s+$/, '') + '…';
+  if (!text) { text = fullText.slice(0, 297).replace(/\s+$/, '') + '…'; truncated = true; }
+  VIEW_LAST = text;
+  let cls = '';
+  if (items.some(i => i.cls === 'error')) cls = 'error';
+  else if (items.some(i => i.cls === 'success')) cls = 'success';
+  else if (items.some(i => i.cls === 'dialog')) cls = 'dialog';
+  else if (items.some(i => i.cls === 'hint')) cls = 'hint';
+  else if (items.some(i => i.cls === 'room')) cls = 'room';
+  VIEW_LAST_CLASS = cls;
+  VIEW_LAST_TRUNCATED = truncated;
+  if (VIEW === 'graphic') {
+    renderTicker();
+    const live = fullText.length > 1200 ? fullText.slice(0, 1197).replace(/\s+$/, '') + '…' : fullText;
+    viewAnnounce(live);
+  }
+}
+function setLogDock(open, opts){
+  opts = opts || {};
+  const panel = document.getElementById('log-panel');
+  if (!panel) return;
+  if (VIEW === 'graphic') open = false;
+  const was = panel.classList.contains('is-expanded');
+  panel.classList.toggle('is-expanded', !!open);
+  if (open) {
+    VIEW_UNREAD = 0;
+    updateLogBadge();
+    const log = document.getElementById('log');
+    if (log) log.scrollTop = log.scrollHeight;
+  }
+  updateViewControls();
+  if (was !== !!open) viewAnnounce(open ? 'Registro abierto' : 'Registro plegado');
+  if (opts.focus) {
+    if (open) {
+      const close = document.getElementById('log-dock-close');
+      const target = close || document.getElementById('log');
+      if (target) {
+        void panel.getBoundingClientRect();
+        try { target.focus(); } catch(e) {}
+        requestAnimationFrame(() => {
+          if (!isLogDockOpen()) return;
+          if (document.activeElement === document.body) { try { target.focus(); } catch(e) {} }
+        });
+      }
+    } else {
+      const btn = document.getElementById('btn-logdock');
+      if (btn) btn.focus();
+    }
+  }
+}
+function setBagOpen(open, opts){
+  const panel = document.getElementById('inventory-panel');
+  if (!panel) return;
+  panel.classList.remove('is-open');
+  panel.inert = false;
+  panel.removeAttribute('aria-hidden');
+  updateViewControls();
+}
+function setViewMode(mode, opts){
+  opts = opts || {};
+  if (!VIEW_MODES.includes(mode)) mode = 'mixed';
+  VIEW = mode;
+  try { localStorage.setItem(VIEW_KEY, VIEW); } catch(e) {}
+  if (ARMED) { ARMED = null; updateChipStates(); }
+  setLogDock(false);
+  setBagOpen(false);
+  applyViewState();
+  const vp = document.getElementById('room-viewport');
+  if (VIEW === 'text') {
+    if (vp) vp.replaceChildren();
+  } else if (!START_VISIBLE && vp && !vp.querySelector('svg')) {
+    try { renderSVG(false); } catch(e) {}
+  }
+  if (typeof G !== 'undefined' && G) updateStatus();
+  viewAnnounce('Modo de presentación: ' + (VIEW_LABELS[VIEW] || 'Mixto'));
+  if (opts.focus !== false && !START_VISIBLE) focusGame();
+}
+function viewOptionHtml(mode){
+  const checked = VIEW === mode ? ' checked' : '';
+  const selected = VIEW === mode ? ' is-selected' : '';
+  return '<label class="view-option' + selected + '" data-view-option="' + mode + '">' +
+    '<input type="radio" name="view-mode" value="' + mode + '"' + checked + '>' +
+    '<span class="view-option__body">' +
+      '<span class="view-option__label">' + VIEW_LABELS[mode] + '</span>' +
+      '<span class="view-option__text">' + VIEW_TEXTS[mode] + '</span>' +
+    '</span></label>';
+}
+function openViewDialog(opener){
+  if (document.querySelector('.modal')) return;
+  const screen = document.getElementById('start-screen');
+  const startWas = !!START_VISIBLE;
+  if (startWas && screen) screen.inert = true;
+  showModal(
+    '<div class="modal" id="modal-view"><div class="modal__inner view-dialog" role="dialog" aria-modal="true" aria-labelledby="view-title" aria-describedby="view-desc">' +
+      '<h2 class="modal__title" id="view-title">Modo de presentación</h2>' +
+      '<p class="modal__sub" id="view-desc">Elige cómo quieres ver La Fortaleza. La partida y los comandos no cambian.</p>' +
+      '<form id="view-form">' +
+        '<div class="view-options" role="radiogroup" aria-label="Modo de presentación">' +
+          VIEW_MODES.map(viewOptionHtml).join('') +
+        '</div>' +
+        '<div class="modal__actions">' +
+          '<button type="button" class="btn" id="view-cancel">Cancelar</button>' +
+          '<button type="submit" class="btn btn--primary" id="view-apply">Aplicar</button>' +
+        '</div>' +
+      '</form>' +
+    '</div></div>'
+  );
+  const modal = document.getElementById('modal-view');
+  const form = document.getElementById('view-form');
+  if (!modal || !form) return;
+  const restore = () => {
+    if (startWas && screen) screen.inert = false;
+    if (opener && document.contains(opener)) opener.focus();
+    else if (startWas) {
+      const first = document.getElementById('start-view');
+      if (first) first.focus();
+    } else {
+      focusGame();
+    }
+  };
+  const close = () => { modal.remove(); restore(); };
+  const apply = () => {
+    const checked = form.querySelector('input[name="view-mode"]:checked');
+    const mode = checked ? checked.value : VIEW;
+    modal.remove();
+    setViewMode(mode, { focus: !startWas });
+    if (startWas) restore();
+    else focusGame();
+  };
+  form.addEventListener('submit', e => { e.preventDefault(); apply(); });
+  const cancel = document.getElementById('view-cancel');
+  if (cancel) cancel.addEventListener('click', close);
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  modal.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return;
+    const focusables = [...modal.querySelectorAll('button, input')].filter(el => !el.disabled && el.offsetParent !== null);
+    if (!focusables.length) return;
+    const at = focusables.indexOf(document.activeElement);
+    if (e.shiftKey && at <= 0) { e.preventDefault(); focusables[focusables.length - 1].focus(); }
+    else if (!e.shiftKey && at === focusables.length - 1) { e.preventDefault(); focusables[0].focus(); }
+  });
+  form.addEventListener('change', () => {
+    form.querySelectorAll('.view-option').forEach(el => {
+      const input = el.querySelector('input');
+      el.classList.toggle('is-selected', !!(input && input.checked));
+    });
+  });
+  const checkedNow = form.querySelector('input[name="view-mode"]:checked');
+  if (checkedNow) { try { checkedNow.focus(); } catch(e) {} }
+  requestAnimationFrame(() => {
+    if (form.contains(document.activeElement)) return;
+    const checked = form.querySelector('input[name="view-mode"]:checked');
+    if (checked && document.activeElement === document.body) checked.focus();
+  });
+}
+function initView(){
+  const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+  on('btn-view', () => openViewDialog(document.getElementById('btn-view')));
+  on('btn-logdock', () => setLogDock(!isLogDockOpen(), { focus: true }));
+  on('btn-bag', () => setBagOpen(!isBagOpen(), { focus: true }));
+  on('log-dock-close', () => setLogDock(false, { focus: true }));
+  on('bag-close', () => setBagOpen(false, { focus: true }));
+  on('view-ticker-more', () => setLogDock(true, { focus: true }));
+  applyViewState();
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -1988,6 +2413,7 @@ function guideSetOpen(open, opts){
   const panel = document.getElementById('guide-panel');
   const btn = document.getElementById('btn-guide');
   if (!panel || !btn) return;
+  if (open && typeof setBagOpen === 'function') setBagOpen(false, { focus: false });
   GUIDE.open = !!open;
   guidePersist();
   panel.classList.toggle('is-open', GUIDE.open);
@@ -2158,6 +2584,7 @@ function log(msg, cls){
   p.textContent = msg;
   $('#log').appendChild(p);
   $('#log').scrollTop = 1e9;
+  viewNotify(msg, cls);
   scheduleGuideRefresh();
 }
 function logSep(){
@@ -2166,7 +2593,7 @@ function logSep(){
   $('#log').appendChild(hr);
   $('#log').scrollTop = 1e9;
 }
-function clearLog(){ $('#log').innerHTML = ''; }
+function clearLog(){ $('#log').innerHTML = ''; viewReset(); }
 
 /* ═══════════════════════════════════════════════════════════════
    BÚSQUEDA
@@ -2576,6 +3003,8 @@ function cmdLoad(){
     clearLog();
     log('Partida cargada.','success');
     hideStartScreen();
+    setLogDock(false);
+    setBagOpen(false);
     showRoom();
     return true;
   } catch(e) { log('Error al cargar: '+e.message,'error'); return false; }
@@ -28897,6 +29326,11 @@ function renderGroundShadow(o, pos){
    RENDERIZADO SVG (con sprites individuales)
    ═══════════════════════════════════════════════════════════════ */
 function renderSVG(announce){
+  if (VIEW === 'text') {
+    const vp = document.getElementById('room-viewport');
+    if (vp) vp.replaceChildren();
+    return;
+  }
   const room = R[G.curr];
   const W = 900, H = 600;
 
@@ -32234,7 +32668,11 @@ function showRoom(announce){
   body.className = 'room-desc__text';
   body.textContent = room.desc;
   desc.append(entry, body);
-  renderSVG(announce);
+  if (VIEW !== 'text') renderSVG(announce);
+  else {
+    const viewport = $('#room-viewport');
+    if (viewport) viewport.replaceChildren();
+  }
   renderInventory();
   updateStatus();
   cmdLook();
@@ -32353,6 +32791,11 @@ function renderInventory(){
 function updateStatus(){
   $('#status-mode').textContent = G.dead ? 'Muerto' : 'Normal';
   $('#status-progress').textContent = Math.round(G.visited.size / TOTAL_ROOMS * 100)+' % explorado';
+  const weight = $('#status-weight');
+  if (weight) {
+    const total = G.bag.reduce((s, o) => s + (o.w || 0), 0);
+    weight.textContent = 'Peso ' + total + ' / ' + MAX_WEIGHT;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -33377,6 +33820,7 @@ function refreshStartScreen(){
   const soundMeta = $('#start-sound-meta');
   if (soundMeta) soundMeta.textContent = SOUND_ENABLED ? 'Sonido activado' : 'Sonido desactivado';
   if (sound) sound.setAttribute('aria-pressed', SOUND_ENABLED ? 'true' : 'false');
+  updateViewControls();
 }
 
 function showStartScreen(){
@@ -33468,6 +33912,7 @@ function initStartScreen(){
   on('start-load', startLoadGame);
   on('start-intro', startReadIntro);
   on('start-advice', startReadAdvice);
+  on('start-view', () => openViewDialog(document.getElementById('start-view')));
   on('start-sound', startToggleSound);
   const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   EYE.reduced = !!(mq && mq.matches);
@@ -33500,6 +33945,8 @@ function initStartScreen(){
    ═══════════════════════════════════════════════════════════════ */
 function newGame(){
   hideStartScreen();
+  setLogDock(false);
+  setBagOpen(false);
   const first = !INTRO_DONE;
   INTRO_DONE = true;
   initGame();
@@ -33553,6 +34000,11 @@ document.addEventListener('keydown', e => {
   if (READER) {
     if (e.key === 'Escape') { e.preventDefault(); closeReader(); return; }
   }
+  if (e.key === 'F3' && !document.querySelector('.modal')) {
+    e.preventDefault();
+    openViewDialog(START_VISIBLE ? document.getElementById('start-view') : document.getElementById('btn-view'));
+    return;
+  }
   if (START_VISIBLE && !document.querySelector('.modal')) {
     if (e.key === 'Escape') e.preventDefault();
     return;
@@ -33566,6 +34018,9 @@ document.addEventListener('keydown', e => {
     const panel = document.getElementById('guide-panel');
     const insideGuide = !!(panel && panel.contains(document.activeElement));
     if (!ARMED || insideGuide) { e.preventDefault(); guideSetOpen(false); return; }
+  }
+  if (e.key === 'Escape' && VIEW === 'graphic') {
+    if (isLogDockOpen()) { e.preventDefault(); setLogDock(false, { focus: true }); return; }
   }
   if (e.key === 'F1') { e.preventDefault(); recallLast(); return; }
   if (e.key === 'F2') { e.preventDefault(); cmdSave(); return; }
@@ -33623,6 +34078,7 @@ initSpriteSymbols();
 initGame();
 initStartScreen();
 initGuide();
+initView();
 showStartScreen();
 </script>
 
