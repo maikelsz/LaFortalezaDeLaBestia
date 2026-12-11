@@ -175,7 +175,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
 /* ══════════════════════════════════════════════════════════════
    PANTALLA INICIAL (I_35)
    ══════════════════════════════════════════════════════════════ */
-.start{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;padding:24px 24px min(8vh,64px);overflow:hidden;background:#040309;font-family:var(--ui)}
+.start{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;padding:24px 24px min(4vh,32px);overflow:hidden;background:#040309;font-family:var(--ui)}
 .start[hidden]{display:none}
 @media(max-width:620px){
   .topbar{grid-template-columns:auto minmax(0,1fr);gap:8px;padding:0 8px}
@@ -191,13 +191,12 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
 .start__veil{position:absolute;inset:0;pointer-events:none;background:
   radial-gradient(ellipse at 50% 30%,rgba(4,3,9,0) 0%,rgba(4,3,9,.10) 36%,rgba(4,3,9,.55) 72%,rgba(4,3,9,.92) 100%),
   linear-gradient(180deg,rgba(4,3,9,.22) 0%,rgba(4,3,9,0) 30%,rgba(4,3,9,.42) 72%,rgba(4,3,9,.9) 100%)}
-.start__panel{position:relative;width:min(92vw,456px);max-height:calc(100vh - 40px);overflow-y:auto;padding:28px 30px 16px;background:linear-gradient(165deg,rgba(21,17,30,.91),rgba(7,6,11,.96));border:1px solid rgba(212,162,78,.42);border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.8),0 26px 90px rgba(0,0,0,.9),0 0 70px rgba(212,162,78,.08),inset 0 1px 0 rgba(240,196,106,.10);backdrop-filter:blur(5px);scrollbar-width:thin;animation:start-rise .65s cubic-bezier(.2,.7,.3,1) both}
+.start__panel{position:relative;width:min(92vw,456px);max-height:calc(100vh - 56px);overflow-y:auto;padding:28px 30px 16px;background:linear-gradient(165deg,rgba(21,17,30,.91),rgba(7,6,11,.96));border:1px solid rgba(212,162,78,.42);border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.8),0 26px 90px rgba(0,0,0,.9),0 0 70px rgba(212,162,78,.08),inset 0 1px 0 rgba(240,196,106,.10);backdrop-filter:blur(5px);scrollbar-width:thin;animation:start-rise .65s cubic-bezier(.2,.7,.3,1) both}
 .start__panel::before{content:"";position:absolute;inset:7px;border:1px solid rgba(212,162,78,.15);border-radius:1px;pointer-events:none}
 .start__panel::after{content:"";position:absolute;top:0;left:50%;width:96px;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--amber-hi),transparent);opacity:.65;pointer-events:none}
 .start__crest{display:block;width:52px;height:52px;margin:0 auto 8px;color:var(--amber);filter:drop-shadow(0 0 6px rgba(212,162,78,.35))}
-.start__eyebrow{margin:0;text-align:center;font-family:var(--ui);font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
 .start__title{margin:2px 0 0;text-align:center;font-family:var(--font);font-size:38px;line-height:1.1;font-weight:600;letter-spacing:.09em;color:#f0c46a;text-shadow:0 0 18px rgba(212,162,78,.28),0 2px 0 rgba(0,0,0,.8)}
-.start__tagline{margin:6px 0 18px;text-align:center;font-family:var(--font);font-style:italic;font-size:12.5px;line-height:1.4;color:var(--dim)}
+.start__eyebrow{margin:5px 0 14px;text-align:center;font-family:var(--ui);font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
 .start__menu{display:grid;border-top:1px solid rgba(212,162,78,.22)}
 .start-option{position:relative;display:block;width:100%;margin:0;padding:10px 14px 9px 18px;border:0;border-bottom:1px solid rgba(212,162,78,.13);border-radius:0;background:transparent;color:var(--text);font-family:var(--ui);text-align:left;cursor:pointer;transition:background .16s ease,padding .16s ease,opacity .16s ease}
 .start-option::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--amber-hi);transform:scaleY(0);transform-origin:center;transition:transform .18s ease;box-shadow:0 0 8px rgba(240,196,106,.55)}
@@ -205,13 +204,12 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
 .start-option:hover::before,.start-option:focus-visible::before{transform:scaleY(1)}
 .start-option:focus-visible{outline:1px solid rgba(240,196,106,.55);outline-offset:-1px}
 .start-option__label{display:block;font-family:var(--font);font-size:17px;line-height:1.25;letter-spacing:.02em;color:#ddd5c6}
-.start-option__meta{display:block;margin-top:2px;font-family:var(--ui);font-size:11px;line-height:1.35;color:var(--mute)}
+/* El subtexto de cada opción se conserva para lectores de pantalla y estado, pero no ocupa altura. */
+.start-option__meta{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 .start-option--primary .start-option__label{color:var(--amber-hi);font-weight:600}
-.start-option--primary .start-option__meta{color:#9b8b70}
 .start-option[disabled]{opacity:.42;cursor:not-allowed}
 .start-option[disabled]:hover,.start-option[disabled]:focus-visible{background:transparent;padding-left:18px;outline:none}
 .start-option[disabled]:hover::before,.start-option[disabled]:focus-visible::before{transform:scaleY(0)}
-.start__hint{margin:12px 0 0;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:var(--mute)}
 .start__orbit{transform-box:view-box;transform-origin:800px 330px;will-change:transform}
 .start__orbit--outer{animation:start-spin 110s linear infinite}
 .start__orbit--inner{animation:start-spin-rev 80s linear infinite}
@@ -230,11 +228,11 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
 @keyframes start-ember{0%{transform:translateY(0);opacity:0}12%{opacity:.75}70%{opacity:.4}100%{transform:translateY(-150px);opacity:0}}
 @keyframes start-twinkle{0%,100%{opacity:.18}50%{opacity:.72}}
 @media(max-width:620px){
-  .start{padding:12px 12px min(5vh,34px)}
-  .start__panel{width:100%;max-height:calc(100vh - 24px);padding:22px 18px 13px}
+  .start{padding:12px 12px 16px}
+  .start__panel{width:100%;max-height:calc(100vh - 28px);padding:22px 18px 13px}
   .start__crest{width:44px;height:44px;margin-bottom:6px}
   .start__title{font-size:30px}
-  .start__tagline{font-size:12px;margin-bottom:14px}
+  .start__eyebrow{margin-bottom:12px}
   .start-option{padding:10px 10px 9px 14px}
   .start-option:hover,.start-option:focus-visible{padding-left:18px}
   .start-option__label{font-size:16px}
@@ -243,9 +241,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
   .start{padding-bottom:12px}
   .start__crest{display:none}
   .start__title{font-size:30px}
-  .start__tagline{margin-bottom:12px}
+  .start__eyebrow{margin-bottom:10px}
   .start-option{padding-top:8px;padding-bottom:7px}
-  .start__hint{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){
   .start__panel,.start__orbit,.start__eye,.start__vein,.start__ember,.start__star{animation:none!important}
@@ -284,6 +281,11 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15
 .map-room--unvisited{color:var(--mute)}
 @keyframes fadeInRoom{from{opacity:0;transform:scale(.965)}55%{opacity:1}to{opacity:1;transform:scale(1)}}
 .room-svg{animation:fadeInRoom .45s cubic-bezier(.2,.7,.3,1)}
+/* Modo de efectos ligeros: sin animaciones de fondo en equipos táctiles lentos. */
+.room-svg.fx-lite{animation:none}
+.room-svg.fx-lite .fog,
+.room-svg.fx-lite .leaf,
+.room-svg.fx-lite .lantern-glow{animation:none}
 /* I_34 — indicador de armado */
 .room-svg .obj.is-arm-target{filter:brightness(1.38) drop-shadow(0 0 2px rgba(255,214,130,.9)) drop-shadow(0 0 7px rgba(240,196,106,.55));animation:armPulse 1.35s ease-in-out infinite}
 .room-svg .obj.is-arm-selected{filter:brightness(1.45) drop-shadow(0 0 3px rgba(255,224,160,.95)) drop-shadow(0 0 10px rgba(240,196,106,.8));animation:none}
@@ -790,9 +792,8 @@ html[data-view="graphic"] .view-ticker__more{display:none}
       <circle cx="32" cy="32" r="8" fill="none" stroke="currentColor" opacity=".4"/>
       <path d="M32 1v6M32 57v6M1 32h6M57 32h6" stroke="currentColor" opacity=".55"/>
     </svg>
-    <p class="start__eyebrow">En las entrañas de la Bestia</p>
     <h1 class="start__title" id="start-title">La Fortaleza</h1>
-    <p class="start__tagline">Una persona común. Un laberinto. Una Bestia.</p>
+    <p class="start__eyebrow">En las entrañas de la Bestia</p>
     <nav id="start-menu" class="start__menu" aria-label="Menú principal">
       <button class="start-option start-option--primary" id="start-new" type="button">
         <span class="start-option__label">Nueva partida</span>
@@ -819,7 +820,6 @@ html[data-view="graphic"] .view-ticker__more{display:none}
         <span class="start-option__meta" id="start-sound-meta">Sonido activado</span>
       </button>
     </nav>
-    <p class="start__hint">↑ ↓ para elegir · Enter para confirmar</p>
   </div>
 </div>
 
@@ -29325,6 +29325,49 @@ function renderGroundShadow(o, pos){
 /* ═══════════════════════════════════════════════════════════════
    RENDERIZADO SVG (con sprites individuales)
    ═══════════════════════════════════════════════════════════════ */
+
+/* En tabletas y móviles antiguos los filtros SVG y las animaciones SMIL
+   pueden dejar el fondo en blanco o tardar segundos en pintarse. El modo
+   ligero conserva todas las formas y los objetos, pero ralentiza el coste
+   de pintado. Se puede forzar con ?fx=lite o ?fx=full. */
+const FX_LITE = (() => {
+  try {
+    const forced = new URLSearchParams(location.search).get('fx');
+    if (forced === 'lite') return true;
+    if (forced === 'full') return false;
+  } catch (e) {}
+  const ua = navigator.userAgent || '';
+  const mobileUA = /Android|iPad|iPhone|iPod|Mobile|Tablet/i.test(ua) ||
+    (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
+  if (mobileUA) return true;
+  const touch = (navigator.maxTouchPoints || 0) > 0 ||
+    !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  if (!touch) return false;
+  const mem = Number(navigator.deviceMemory || 0);
+  if (mem > 0) return mem <= 4;
+  const cores = Number(navigator.hardwareConcurrency || 0);
+  return cores > 0 && cores <= 4;
+})();
+if (document.documentElement) document.documentElement.dataset.fx = FX_LITE ? 'lite' : 'full';
+window.FX_LITE = FX_LITE;
+
+function simplifyRoomFx(svg){
+  if (!svg) return;
+  svg.classList.add('fx-lite');
+  svg.querySelectorAll('.room-bg, .room-fg').forEach(layer => {
+    layer.querySelectorAll('[filter]').forEach(el => {
+      // Las capas de grano viven solo del filtro: sin él serían un rectángulo negro.
+      const onlyFilter = !el.hasAttribute('fill') && !el.hasAttribute('stroke') && !el.children.length;
+      if (onlyFilter) el.remove();
+      else el.removeAttribute('filter');
+    });
+    layer.querySelectorAll('animate, animateTransform, animateMotion').forEach(el => el.remove());
+    layer.querySelectorAll('[style]').forEach(el => {
+      if (el.style && el.style.mixBlendMode) el.style.mixBlendMode = '';
+    });
+  });
+}
+
 function renderSVG(announce){
   if (VIEW === 'text') {
     const vp = document.getElementById('room-viewport');
@@ -29393,7 +29436,7 @@ function renderSVG(announce){
              </g>`;
   });
 
-  const svg = `<svg class="room-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+  const svg = `<svg class="room-svg${FX_LITE ? ' fx-lite' : ''}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <radialGradient id="objShadowGrad" cx="0.5" cy="0.5" r="0.5">
         <stop offset="0"    stop-color="#000" stop-opacity="0.9"/>
@@ -29401,14 +29444,15 @@ function renderSVG(announce){
         <stop offset="1"    stop-color="#000" stop-opacity="0"/>
       </radialGradient>
     </defs>
-    ${getBackground(room.svg, G.curr)}
+    <g class="room-bg">${getBackground(room.svg, G.curr)}</g>
     ${body}
-    ${getForeground(room.svg, G.curr)}
+    <g class="room-fg">${getForeground(room.svg, G.curr)}</g>
     <g class="arm-layer" aria-hidden="true"></g>
   </svg>`;
 
   const viewport = $('#room-viewport');
   viewport.innerHTML = svg;
+  if (FX_LITE) simplifyRoomFx(viewport.querySelector('svg'));
   if (announce && LAST_ROOM !== null && LAST_ROOM !== G.curr) {
     const toast = document.createElement('div');
     toast.className = 'room-toast';
