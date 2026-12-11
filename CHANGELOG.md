@@ -1,12 +1,61 @@
 # Changelog — La Fortaleza (versión web)
 
-**Última actualización:** 9 de diciembre de 2026 (tres modos de presentación conmutables en `I_41`; playthrough de 139 comandos y 29/29 hitos en cada modo, compatibilidad de saves y regresión completa sin fallos).
+**Última actualización:** 10 de diciembre de 2026 (modo de efectos ligero en tabletas y ajuste final del menú inicial de `I_41`: sin filtros SVG ni animaciones SMIL de fondo, panel de inicio de 422 px y el ojo de la Bestia despejado; playthrough de 139 comandos y 29/29 hitos en cada modo).
 
 Este documento recoge el registro de cambios del proyecto, ordenado de la entrada más reciente a la más antigua. La primera parte reproduce la sección «10. Registro de iteraciones posteriores a este reporte» del antiguo `DOCwork/REPORTE CONTINUACION.md` (iteraciones I_3–I_12). A partir de ahora, **todos los cambios nuevos se anotan aquí**; el informe de continuidad conserva solo el estado, el checklist y las decisiones vigentes.
 
 ---
 
 El informe de continuidad se escribió al final de la fase 1. Las iteraciones siguientes (I_3–I_12) introdujeron cambios que **no estaban reflejados** en sus versiones anteriores. Este registro conserva el hilo; las secciones §3.4, §3.5, §3.7, §5.2, §6 y §9 del informe ya están sincronizadas con ellos:
+
+### 69 modo de efectos ligero y ajuste final del inicio (10/12/2026)
+
+**Alcance.**
+- `I_41` añade un **modo de efectos ligero** para tabletas y móviles: conserva todas las formas, los objetos, las puertas y la mecánica, pero retira del fondo y del primer plano los filtros SVG, las animaciones SMIL y las capas de grano que solo existían por el filtro. Es la causa de que algunas GPU modestas dejen la escena en blanco o tarden segundos en pintarla.
+- La detección es automática. Cualquier UA móvil o de tableta (`Android`, `iPad`, `iPhone`, `iPod`, `Mobile`, `Tablet`) entra en ligero, incluido el iPad en modo escritorio (`MacIntel` con más de un punto táctil). En equipos táctiles genéricos se usa la memoria (`deviceMemory <= 4`) o los núcleos (`<= 4`). `?fx=lite` y `?fx=full` fuerzan el modo; `?fx=full` permite recuperar todos los efectos en un equipo capaz.
+- La pantalla inicial se remata: el lema «En las entrañas de la Bestia» pasa debajo del título y desaparecen la tagline y la pista de teclado. El panel baja a **422 px** en escritorio (1440×1000) y **392 px** en móvil (390×844); el ojo de la Bestia queda despejado. No cambian las seis opciones, su orden, la navegación por teclado, el diálogo de modo, la carga, el sonido ni ninguna mecánica.
+
+**Implementación.**
+- `FX_LITE` se calcula una sola vez al cargar, antes del primer render, y queda visible en `window.FX_LITE` y en `document.documentElement.dataset.fx` (`lite`/`full`).
+- `renderSVG()` envuelve el fondo y el primer plano en `.room-bg` y `.room-fg`, y llama a `simplifyRoomFx()` solo en ligero: elimina `[filter]`, suprime las capas que solo vivían del filtro, retira `animate`/`animateTransform`/`animateMotion` y limpia `mix-blend-mode`. Los objetos interactivos, las puertas y el cuerpo de la sala no se tocan.
+- El CSS `.room-svg.fx-lite` desactiva además el fundido de entrada y las animaciones de niebla, hojas y brillo de linterna que no dependen de SMIL.
+- Inicio: el lema se mueve bajo el título, se retiran `.start__tagline` y `.start__hint` y se ajustan el padding y las alturas del panel. Los metadatos de las opciones siguen en el DOM para lectores de pantalla y para el estado dinámico.
+- `test_start41.js` sube a **69/0** con el nuevo orden título–lema–menú y el panel compacto. `test_fx41.js` (**23/0**) barre las 50 salas en ambos modos y comprueba paridad de objetos y puertas, cero filtros y animaciones en ligero, referencias rotas idénticas, consola limpia y nueve casos de detección.
+
+**Medidas.**
+- Archivo: **2 025 890 → 2 027 659 bytes** (+1 769). SHA-256 `F2A69BC7766A2F5E76A4A841D0EBB877521E6B906D45B104486E612428162802`. `I_40` conserva 2 002 229 bytes y `EBFCBA38A88BA4772A4BF1ECD138A16163714F0064C0CE4BC84FE41DE4A0F6D4`.
+- Barrido de las 50 salas en los dos modos: 27 salas con filtros en `full` y **0** en `lite`; **78 460 → 76 555 nodos** (−2,4 %); mismos objetos, puertas y referencias rotas; 0 errores de consola y 0 `NaN`/`undefined`.
+- Emulador headless a 6× CPU (800×1280, DPR 2): la captura media baja de **2 036,9 a 1 320,3 ms** (−35,2 %); sala 1 de 4 484 a 1 609 ms (−64,1 %), sala 14 de 1 903 a 1 325 ms (−30,4 %) y sala 19 de 2 231 a 1 540 ms (−31,0 %). El coste de `simplifyRoomFx()` es de unos +31 ms en el peor caso a 6×; sin throttling el render medio queda en 44,7 frente a 48,1 ms. La comparación visual de 7 salas da luminancia y desviación casi idénticas, diferencia media por píxel de 0,0–1,4/255 y ningún fondo en blanco.
+- Regresión: playthrough **139 comandos y 29/29 hitos en cada modo**, 0 fallos ni regresiones; diálogo **66/0**; saves **67/0**; inicio **69/0**; FX **23/0**; libro **10/0**, ergonomía **57/0**, cadenas **20/0**, símbolos **28/0**, sonido **59/0**, rastros **68/0**, guía **35/0**; barrido dinámico **577/0**; render 50×3 con **0 errores** y los 9 avisos aceptados; smokes **9/0** y **8/0**; 0 errores de consola.
+
+**Documentación y entrega.**
+- `README.md`, `DOCwork/MODOS_PRESENTACION_I_41.md` §13 y `DOCwork/REPORTE CONTINUACION.md` recogen el modo ligero y el ajuste final del inicio.
+- `Fortaleza_I.html` se actualiza byte a byte desde `I_41`; `I_40` e `I_39` se conservan intactas.
+
+**Siguiente:** modo CRT/mono opcional o estadísticas de partida, sin tocar la aventura.
+
+### 68 menú inicial compacto (10/12/2026)
+
+**Alcance.**
+- La pantalla inicial de `I_41` muestra solo el texto principal de sus seis opciones. Los subtextos —descripción de la opción, metadatos del guardado, modo actual y estado del sonido— dejan de ocupar altura.
+- El panel baja de **578 a 481 px** en escritorio (1440×1000) y de **557 a 441 px** en móvil (390×844); cada opción pasa de 57 a 40–41 px. El ojo de la Bestia queda visible por encima del panel en ambos tamaños.
+- No cambian las opciones, su orden, la navegación por teclado, el diálogo de modo, la carga de partidas, el sonido ni ninguna mecánica.
+
+**Implementación.**
+- `.start-option__meta` se oculta con el patrón de texto solo para lectores de pantalla (posición absoluta, 1×1, `clip` y `clip-path`), sin retirarlo del DOM.
+- `refreshStartScreen()` y `updateViewControls()` siguen actualizando los metadatos de carga, modo y sonido; el nombre accesible de cada botón conserva esa información. No se toca el HTML ni la lógica de las opciones.
+- `test_start41.js` añade una comprobación de opciones compactas y subtextos invisibles, y pasa a **62/0**.
+
+**Verificación.**
+- `test_start41.js` **62/0**; `test_views41_dialog.js` **66/0**; `test_views41_saves.js` **67/0**, sin errores de consola; playthrough **139 comandos y 29/29 hitos en cada modo**, 0 fallos, 0 regresiones y victoria; smokes de `I_41` **9/0** y de la copia jugable **8/0**; `node --check` limpio.
+- Medido a 1440×1000 y 390×844 sin desbordamiento horizontal; capturas de ambos tamaños con el ojo despejado.
+- Archivo: **2 025 800 → 2 025 890 bytes** (+90). SHA-256 `8B7220DED1690D2766B5384D7BB3397303A2159D2E47730566E670E5FD90DF6F`. `I_40` conserva **2 002 229 bytes** y `EBFCBA38A88BA4772A4BF1ECD138A16163714F0064C0CE4BC84FE41DE4A0F6D4`.
+
+**Documentación y entrega.**
+- `README.md`, `DOCwork/MODOS_PRESENTACION_I_41.md` §12 y `DOCwork/REPORTE CONTINUACION.md` §5.18 recogen el menú compacto.
+- `Fortaleza_I.html` se actualiza byte a byte desde `I_41`; `I_40` e `I_39` se conservan intactas.
+
+**Siguiente:** modo CRT/mono opcional o estadísticas de partida, sin tocar la aventura.
 
 ### 67 tres modos de presentación conmutables (9/12/2026)
 
