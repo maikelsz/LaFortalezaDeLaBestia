@@ -14,6 +14,11 @@ O en este vinculo: <https://maikelsz.github.io/LaFortalezaDeLaBestia/Fortaleza_I
 
 Todo el juego —datos, lógica, estilos y gráficos SVG— vive en **un único archivo HTML**.
 
+## La Fortaleza para Android
+
+Contenedor mínimo para jugar a **La Fortaleza** en Android. El proyecto principal sigue siendo la página web de la raíz del repositorio: aquí no se reimplementa el juego ni se cambian sus mecánicas, saves, inventario o modos.
+La app solo empaqueta el HTML y lo muestra en un `WebView`.
+
 ---
 
 ## ✨ Características
